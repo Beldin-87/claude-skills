@@ -42,6 +42,16 @@ git clone <REPO-URL> "$HOME\.claude\skills"
 
 Danach Claude Code (neu) starten – fertig.
 
+## Herkunft der Skills
+
+Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock/skills)
+(MIT-Lizenz, siehe `LICENSE-mattpocock`), übernommen am 2026-07-05 von Commit `272f99b`.
+Übernommen wurden die Kategorien `engineering` und `productivity` komplett sowie
+`git-guardrails-claude-code` und `setup-pre-commit` aus `misc`; ausgelassen:
+`deprecated`, `in-progress`, `personal`, `scaffold-exercises`, `migrate-to-shoehorn`.
+Änderung: `code-review` wurde zu `matt-code-review` umbenannt, um nicht mit dem
+eingebauten `/code-review` von Claude Code zu kollidieren.
+
 ## Synchronisieren
 
 Ganz normales Git: nach Änderungen committen und pushen, auf anderen Rechnern
