@@ -7,21 +7,18 @@ Projektspezifische Skills gehören nicht hierher, sondern in
 
 ## Struktur
 
-Skills werden von Claude Code rekursiv gefunden – die Ordnertiefe spielt keine
-Rolle, nur `SKILL.md` zählt. Die von Matt Pocock übernommenen Skills liegen in
-seinen Kategorie-Ordnern; eigene Skills liegen flach daneben.
+**Wichtig:** Persönliche Skills unter `~/.claude/skills/` müssen **genau eine
+Ebene tief** liegen – der direkte Ordnername ist der Aufrufname (`/ordnername`).
+Claude Code sucht hier **nicht** rekursiv in Unterordnern; Kategorie-Ordner wie
+`engineering/wayfinder/` würden dazu führen, dass die Skills **nicht gefunden**
+werden. Deshalb liegen alle Skills flach im Root – Matts Kategorien nur zur
+Orientierung im Abschnitt „Herkunft" dokumentiert.
 
 ```
 skills\
 ├── README.md                 ← diese Datei
 ├── LICENSE-mattpocock        ← MIT-Lizenz der übernommenen Skills
-├── engineering\              ← Matt Pocock: Entwicklungs-Skills
-│   └── <skill-name>\SKILL.md
-├── productivity\             ← Matt Pocock: Produktivitäts-Skills
-│   └── <skill-name>\SKILL.md
-├── misc\                     ← Matt Pocock: sonstige Skills
-│   └── <skill-name>\SKILL.md
-└── <eigener-skill>\          ← eigene Skills flach im Root (z. B. graphify)
+└── <skill-name>\             ← ein Ordner pro Skill, Ordnername = /aufrufname
     └── SKILL.md
 ```
 
@@ -59,12 +56,12 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
 (MIT-Lizenz, siehe `LICENSE-mattpocock`).
 
 - **Erstübernahme:** 2026-07-05, Commit `272f99b` (flache Struktur).
-- **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0). Dabei auf Matts
-  neue Kategorie-Struktur umgestellt.
+- **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0).
 
-Übernommen wurden die Kategorien `engineering`, `productivity` und `misc`
-**komplett**. Ausgelassen: `deprecated`, `in-progress` (experimentell) und
-`personal` (Matts eigener Workflow).
+Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
+**komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
+`deprecated`, `in-progress` (experimentell) und `personal` (Matts eigener
+Workflow).
 
 Einzige Änderung an den Inhalten: `code-review` wurde zu `matt-code-review`
 umbenannt (Ordner + `name:` im Frontmatter), um nicht mit dem eingebauten
