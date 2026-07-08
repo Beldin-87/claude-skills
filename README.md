@@ -7,10 +7,21 @@ Projektspezifische Skills gehören nicht hierher, sondern in
 
 ## Struktur
 
+Skills werden von Claude Code rekursiv gefunden – die Ordnertiefe spielt keine
+Rolle, nur `SKILL.md` zählt. Die von Matt Pocock übernommenen Skills liegen in
+seinen Kategorie-Ordnern; eigene Skills liegen flach daneben.
+
 ```
 skills\
-├── README.md            ← diese Datei
-└── <skill-name>\        ← ein Ordner pro Skill, Ordnername = Aufrufname (/skill-name)
+├── README.md                 ← diese Datei
+├── LICENSE-mattpocock        ← MIT-Lizenz der übernommenen Skills
+├── engineering\              ← Matt Pocock: Entwicklungs-Skills
+│   └── <skill-name>\SKILL.md
+├── productivity\             ← Matt Pocock: Produktivitäts-Skills
+│   └── <skill-name>\SKILL.md
+├── misc\                     ← Matt Pocock: sonstige Skills
+│   └── <skill-name>\SKILL.md
+└── <eigener-skill>\          ← eigene Skills flach im Root (z. B. graphify)
     └── SKILL.md
 ```
 
@@ -45,12 +56,28 @@ Danach Claude Code (neu) starten – fertig.
 ## Herkunft der Skills
 
 Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock/skills)
-(MIT-Lizenz, siehe `LICENSE-mattpocock`), übernommen am 2026-07-05 von Commit `272f99b`.
-Übernommen wurden die Kategorien `engineering` und `productivity` komplett sowie
-`git-guardrails-claude-code` und `setup-pre-commit` aus `misc`; ausgelassen:
-`deprecated`, `in-progress`, `personal`, `scaffold-exercises`, `migrate-to-shoehorn`.
-Änderung: `code-review` wurde zu `matt-code-review` umbenannt, um nicht mit dem
-eingebauten `/code-review` von Claude Code zu kollidieren.
+(MIT-Lizenz, siehe `LICENSE-mattpocock`).
+
+- **Erstübernahme:** 2026-07-05, Commit `272f99b` (flache Struktur).
+- **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0). Dabei auf Matts
+  neue Kategorie-Struktur umgestellt.
+
+Übernommen wurden die Kategorien `engineering`, `productivity` und `misc`
+**komplett**. Ausgelassen: `deprecated`, `in-progress` (experimentell) und
+`personal` (Matts eigener Workflow).
+
+Einzige Änderung an den Inhalten: `code-review` wurde zu `matt-code-review`
+umbenannt (Ordner + `name:` im Frontmatter), um nicht mit dem eingebauten
+`/code-review` von Claude Code zu kollidieren.
+
+### Neu in dieser Aktualisierung
+
+- Umbenennungen: `to-issues` → `to-tickets`, `to-prd` → `to-spec`
+  (Matt hat die Planungs-Skills vereinheitlicht).
+- Neue Skills: `wayfinder` (engineering), `migrate-to-shoehorn` und
+  `scaffold-exercises` (misc).
+- `ask-matt`-Router und viele Einzel-Skills (u. a. `grilling`, `code-review`,
+  `prototype`, `writing-great-skills`) inhaltlich überarbeitet.
 
 ## Synchronisieren
 
