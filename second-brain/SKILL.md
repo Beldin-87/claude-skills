@@ -14,7 +14,7 @@ Die **Betriebsregeln stehen in der Vault-eigenen `CLAUDE.md`** (Karpathy-Prinzip
 - Struktur: `raw/` immutable Quellen (nur lesen) · `wiki/` kuratierte Seiten · `index.md` Katalog (immer zuerst lesen) · `log.md` append-only.
 - Konventionen: raw-Dateien enden auf `.source.md` (eindeutige Wikilink-Basenamen); pro Projekt Unterordner `raw/<projekt>/`, wiki-Prefix `<projekt>-`, Tag `#projekt/<name>`; Wiki-Seiten haben YAML-Frontmatter (title, tags, sources, created, updated), `[[links]]` und Fußnoten-Zitate auf die raw-Quelle.
 - **Sensibles bleibt draußen:** nie Rohdaten mit Geschäfts-/Preisinformationen (z. B. `price_list.json`-Inhalte) ins Vault — nur die *Erkenntnisse darüber*. Im Zweifel fragen.
-- graphify-Graph liegt im **Elternordner** des Vaults (`C:\GitHub\Projekte\Bastis Obsidian Vault\graphify-out\`), **niemals im Vault selbst** — sonst indexiert Obsidian Maschinen-Output. Prüfe bei jedem Lauf, ob graphify versehentlich `graphify-out/` oder `cache/` INS Vault geschrieben hat (bekannter Fehlermodus); wenn ja, dem Nutzer melden.
+- graphify-**Outputs** (graph.json, GRAPH_REPORT.md, graph.html) liegen im **Elternordner** des Vaults (`C:\GitHub\Projekte\Bastis Obsidian Vault\graphify-out\`), weil dort gebaut wird (cwd = Elternordner). Der Extraktions-**Cache** dagegen liegt per Design unter `<Vault>\graphify-out\cache\` (`cache_dir(root)` verankert am Scan-Root) — das ist korrekt so, NICHT verschieben (kostet sonst alle Cache-Treffer). Obsidian indexiert ihn nicht: `graphify-out/` steht in den Excluded files (`.obsidian/app.json` → `userIgnoreFilters`); falls dieser Eintrag fehlt, ergänzen. `detect` überspringt `graphify-out` beim Scan ohnehin (`_SKIP_DIRS`).
 
 ## Operation 1 — Ingest (Session-Ende-Ritual)
 
