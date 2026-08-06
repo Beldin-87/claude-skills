@@ -56,6 +56,10 @@ Gelernte Stolpersteine (Windows):
 - PowerShell 5.1: `Out-File -Encoding utf8` schreibt BOM, das graphify nicht parst → JSON-Dateien immer von Python schreiben lassen; für Konsolen-Ausgabe `$env:PYTHONIOENCODING = "utf-8"`.
 - Ist `GEMINI_API_KEY`/`GOOGLE_API_KEY` gesetzt, macht Gemini die semantische Extraktion (spart Claude-Tokens) — einmal pro Lauf erwähnen, falls nicht gesetzt, dann ohne weitermachen.
 
-## Handoff-Integration
+## Handoff-Integration (seit 2026-07-31: Ingest läuft im Handoff)
 
-Wird am Session-Ende ein Handoff-Dokument geschrieben (`/handoff`), dort nur **verweisen, nicht ausführen**: eine Zeile „Second Brain: folgende Erkenntnisse einpflegen via /second-brain: …" plus ggf. „Nächste Session: mit `graphify query '…'` starten". Der Ingest selbst bleibt ein bewusster eigener Schritt.
+`/handoff` führt den Ingest (Operation 1) selbst aus, sofern die Session dauerhafte Erkenntnisse erzeugt hat — aber nur den Inhaltsteil (raw + wiki + index/log). Das Graph-Update darf dabei entfallen; im log.md-Eintrag vermerken: „Graph-Update: übernimmt Wochen-Task". Im Handoff-Dokument nur auf die eingepflegten Seiten verweisen, ggf. plus „Nächste Session: mit `graphify query '…'` starten".
+
+## Wöchentlicher Wartungs-Task (So 20:00, seit 2026-07-31)
+
+Ein geplanter Task fährt sonntags 20:00 die mechanische Hälfte: (1) Graph-Update über alle seit dem letzten Lauf geänderten Vault-Dateien (inkl. der von Handoff-Ingests aufgeschobenen), (2) Operation 2 (Abgleich Memory ↔ Vault) als Sicherheitsnetz für Sessions ohne Handoff. Läuft eine manuelle Session, gilt weiterhin: Graph-Update direkt mitmachen schadet nie — der Wochen-Task erkennt über das Manifest, dass nichts zu tun ist.
