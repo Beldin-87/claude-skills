@@ -57,24 +57,32 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
 
 - **Erstübernahme:** 2026-07-05, Commit `272f99b` (flache Struktur).
 - **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0).
+- **Aktualisiert:** 2026-08-06, Commit `2ffb184` (Release 1.2.0).
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
 `deprecated`, `in-progress` (experimentell) und `personal` (Matts eigener
 Workflow).
 
-Einzige Änderung an den Inhalten: `code-review` wurde zu `matt-code-review`
-umbenannt (Ordner + `name:` im Frontmatter), um nicht mit dem eingebauten
-`/code-review` von Claude Code zu kollidieren.
+Lokale Abweichungen von Matts Original:
 
-### Neu in dieser Aktualisierung
+- `code-review` heißt hier `matt-code-review` (Ordner + `name:` im
+  Frontmatter), um nicht mit dem eingebauten `/code-review` von Claude Code
+  zu kollidieren.
+- `handoff/SKILL.md` hat einen zusätzlichen Abschnitt „Second Brain" (Ingest
+  ins Obsidian-Vault vor dem Handoff-Dokument). Bei künftigen Updates
+  erhalten!
 
-- Umbenennungen: `to-issues` → `to-tickets`, `to-prd` → `to-spec`
-  (Matt hat die Planungs-Skills vereinheitlicht).
-- Neue Skills: `wayfinder` (engineering), `migrate-to-shoehorn` und
-  `scaffold-exercises` (misc).
-- `ask-matt`-Router und viele Einzel-Skills (u. a. `grilling`, `code-review`,
-  `prototype`, `writing-great-skills`) inhaltlich überarbeitet.
+### Neu in Release 1.2.0
+
+- Neue Skills: `wizard` (engineering, interaktive Bash-Wizards für manuelle
+  Schritte), `to-questionnaire` und `wait-what` (productivity).
+- Umbenennung: `writing-great-skills` → `writing-for-agents` (erweitert auf
+  alle Dokumente für Agenten, inkl. AGENTS.md/CLAUDE.md).
+- Größere Überarbeitungen: `wayfinder` (Research-Tickets parallel per
+  Subagent), `prototype` (eine teilbare HTML-Datei, Wegwerf-Branches),
+  `grilling` (rundenweise statt Frage-für-Frage), `ask-matt` (Router
+  restrukturiert), `improve-codebase-architecture` (YAGNI-Filter).
 
 ## Synchronisieren
 
