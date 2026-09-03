@@ -58,6 +58,7 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
 - **Erstübernahme:** 2026-07-05, Commit `272f99b` (flache Struktur).
 - **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0).
 - **Aktualisiert:** 2026-08-06, Commit `2ffb184` (Release 1.2.0).
+- **Aktualisiert:** 2026-09-03, Commit `6654f6b` (Release 1.2.3).
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
@@ -73,16 +74,29 @@ Lokale Abweichungen von Matts Original:
   ins Obsidian-Vault vor dem Handoff-Dokument). Bei künftigen Updates
   erhalten!
 
-### Neu in Release 1.2.0
+### Neu in Release 1.2.3
 
-- Neue Skills: `wizard` (engineering, interaktive Bash-Wizards für manuelle
-  Schritte), `to-questionnaire` und `wait-what` (productivity).
-- Umbenennung: `writing-great-skills` → `writing-for-agents` (erweitert auf
-  alle Dokumente für Agenten, inkl. AGENTS.md/CLAUDE.md).
-- Größere Überarbeitungen: `wayfinder` (Research-Tickets parallel per
-  Subagent), `prototype` (eine teilbare HTML-Datei, Wegwerf-Branches),
-  `grilling` (rundenweise statt Frage-für-Frage), `ask-matt` (Router
-  restrukturiert), `improve-codebase-architecture` (YAGNI-Filter).
+- Keine neuen Skills in den übernommenen Buckets. `retro` und
+  `implement-spec` sind neu, liegen aber in `in-progress` und werden
+  weiterhin ausgelassen.
+- Der Großteil des Diffs ist eine stilistische Überarbeitung: Matt hat alle
+  Em-Dashes aus dem Repo entfernt (99 Dateien), inhaltlich ändert das nichts.
+- `diagnosing-bugs`: neuer Abschnitt „Redact" — Secrets werden vor jedem
+  gezeigten Kommando, Output und Artefakt geschwärzt, Loops laufen gegen
+  Env-Vars.
+- `wizard`: `template.sh` ohne `TOTAL_MINUTES` und Restzeit-Anzeige,
+  Fortschritt zählt Stages.
+- `matt-code-review`, `codebase-design`, `improve-codebase-architecture`:
+  Subagent-Dispatch harness-neutral formuliert (läuft damit auch unter
+  Codex).
+- Skill-Aufrufe untereinander vereinheitlicht auf „call the Skill tool with
+  `name`"; Skills rufen keine user-invoked Skills mehr auf.
+- `domain-modeling`: Trigger feuert jetzt explizit bei CONTEXT.md-/
+  ADR-Schreibvorgängen.
+- `grilling`: Fragen einer Runde durch horizontale Linie getrennt.
+- `wait-what`: folgt `CONTEXT-MAP.md` zur richtigen `CONTEXT.md`.
+- `writing-for-agents`: `agents/openai.yaml` korrigiert (war unter Codex
+  nicht modell-aufrufbar).
 
 ## Synchronisieren
 
