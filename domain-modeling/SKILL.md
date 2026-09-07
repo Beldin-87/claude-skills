@@ -5,7 +5,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. It fires when you are changing the model; reading `CONTEXT.md` for vocabulary is a one-line habit any skill can do on its own.
 
 ## File structure
 
@@ -37,9 +37,11 @@ If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The ma
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. Create `CONTEXT.md` at the first resolved term, and `docs/adr/` at the first ADR.
 
 ## During the session
+
+Inside a grilling session, each move below produces a **frontier question**: a challenge, a sharpening proposal, a scenario, a code contradiction or an ADR offer goes into the round in the round's format, numbered and carrying a ➡️ recommendation.
 
 ### Challenge against the glossary
 
@@ -55,13 +57,13 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 ### Cross-reference with code
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
+When the user states how something works, look it up in the code before you say what it does, then surface any contradiction: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
 ### Update CONTEXT.md inline
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+The moment a term is resolved, write it: a targeted edit that adds or changes that one entry, while the rest of the file stays as it was. Then tell the user in one line which file you wrote and which term. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
 
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`CONTEXT.md` holds the project's vocabulary and that alone: one entry per term, saying what it means in this domain. An implementation decision that earns recording goes to an ADR; everything else stays in the conversation.
 
 ### Offer ADRs sparingly
 
@@ -71,4 +73,4 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+All three together earn the offer; anything short of that stays in the conversation. The offer is a question to the user (inside a grilling session, a frontier question in the round's format). On their yes, write the ADR in the format in [ADR-FORMAT.md](./ADR-FORMAT.md), then tell them in one line its number and its title.

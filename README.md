@@ -73,6 +73,15 @@ Lokale Abweichungen von Matts Original:
 - `handoff/SKILL.md` hat einen zusätzlichen Abschnitt „Second Brain" (Ingest
   ins Obsidian-Vault vor dem Handoff-Dokument). Bei künftigen Updates
   erhalten!
+- `grilling/SKILL.md`, `domain-modeling/SKILL.md` und
+  `grill-with-docs/SKILL.md` wurden am 2026-09-08 auf Anthropics
+  Prompting-Leitfaden für Claude Fable 5.1 überarbeitet
+  (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1):
+  Lookup statt Gedächtnis, gebündelte Tool-Calls, Fortschrittszeilen,
+  Format-Regeln positiv formuliert. `grilling` trägt zusätzlich die
+  Human-in-the-Loop-Turn-Grenze: Eine gepostete Runde ist das Ergebnis des
+  Turns und beendet ihn, denn jede Frage wartet auf die Entscheidung des
+  Nutzers. Bei künftigen Updates erhalten!
 
 ### Neu in Release 1.2.3
 
