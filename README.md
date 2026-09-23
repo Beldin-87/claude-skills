@@ -83,6 +83,10 @@ Lokale Abweichungen von Matts Original:
   Human-in-the-Loop-Turn-Grenze: Eine gepostete Runde ist das Ergebnis des
   Turns und beendet ihn, denn jede Frage wartet auf die Entscheidung des
   Nutzers. Bei künftigen Updates erhalten!
+- `to-spec`, `to-tickets` und `handoff`: Zeile `disable-model-invocation: true`
+  am 2026-09-23 entfernt, damit Claude sie selbst vorschlagen und auslösen kann
+  (CLAUDE.md verweist auf `/to-spec` und Handoff bei Themenwechsel). Bei
+  künftigen Updates erhalten!
 
 ### Neu in Release 1.2.3
 
