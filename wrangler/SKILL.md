@@ -3,6 +3,8 @@ name: wrangler
 description: Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. Load before running wrangler commands to ensure correct syntax and best practices. Biases towards retrieval from Cloudflare docs over pre-trained knowledge.
 ---
 
+**LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** This is not the official Cloudflare skill of the same name, despite sharing it, and its content has not been verified against a primary source. If it conflicts with the live docs, developers.cloudflare.com wins, not this file. See "Herkunft der Skills" in this mirror's `README.md` for the full finding.
+
 # Wrangler CLI
 
 Your knowledge of Wrangler CLI flags, config fields, and subcommands may be outdated. **Prefer retrieval over pre-training** for any Wrangler task.
@@ -17,7 +19,9 @@ Fetch the **latest** information before writing or reviewing Wrangler commands a
 | Wrangler config schema | `node_modules/wrangler/config-schema.json` | Config fields, binding shapes, allowed values |
 | Cloudflare docs | Search tool or `https://developers.cloudflare.com/workers/` | API reference, compatibility dates/flags |
 
-## FIRST: Check if Wrangler is installed, and if not, install it
+## FIRST: Check if Wrangler is installed
+
+**LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** Do not install Wrangler yourself. Only check its presence/version and report to the user if it's missing or outdated; the user decides whether and how to install it.
 
 Check if Wrangler is installed by running:
 
@@ -25,13 +29,17 @@ Check if Wrangler is installed by running:
 wrangler --version  # Requires v4.x+
 ```
 
-If Wrangler is not installed, you should install it by running:
+If Wrangler is missing or older than v4.x, tell the user and recommend the command below — do not run it yourself. Pin an exact version instead of `@latest` so the installed version can't silently drift on a later `npm install`. Look up that exact version first with `npm view wrangler version` — a read-only query against the npm registry, no install required — and substitute the result for `<exact-version>`:
 
 ```bash
-npm install -D wrangler@latest
+npm install -D wrangler@<exact-version>
 ```
 
 Wherever possible, you should use Wrangler instead of manually constructing API requests.
+
+## Confirm Before Irreversible or Remote/Production Commands
+
+**LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** Before running a command that deletes or terminates a resource, or that acts on the remote/production environment (`--remote`, `migrations apply --remote`), get the user's explicit confirmation naming the affected resource first. This covers: `secret delete`, `d1 delete`, `d1 execute --remote`, `d1 migrations apply --remote`, `d1 export --remote`, `hyperdrive delete`, `containers delete`, `workflows delete`, `workflows instances terminate`, and `secrets-store secret delete`. Do not run these on your own initiative.
 
 ## Key Guidelines
 
@@ -255,6 +263,7 @@ wrangler secret put PRIVATE_KEY < path/to/private-key.pem
 wrangler secret list
 
 # Delete secret
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler secret delete API_KEY
 
 # Bulk secrets from JSON file (do not commit this file to version control)
@@ -392,6 +401,7 @@ wrangler d1 list
 wrangler d1 info my-database
 
 # Delete database
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 delete my-database
 ```
 
@@ -399,9 +409,11 @@ wrangler d1 delete my-database
 
 ```bash
 # Execute SQL command (remote)
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 execute my-database --remote --command "SELECT * FROM users"
 
 # Execute SQL file (remote)
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 execute my-database --remote --file ./schema.sql
 
 # Execute locally
@@ -421,6 +433,7 @@ wrangler d1 migrations list my-database --local
 wrangler d1 migrations apply my-database --local
 
 # Apply migrations to remote
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 migrations apply my-database --remote
 ```
 
@@ -428,9 +441,11 @@ wrangler d1 migrations apply my-database --remote
 
 ```bash
 # Export schema and data
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 export my-database --remote --output backup.sql
 
 # Export schema only
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler d1 export my-database --remote --output schema.sql --no-data
 ```
 
@@ -522,6 +537,7 @@ wrangler hyperdrive update <HYPERDRIVE_ID> \
   --origin-password "$DB_PASSWORD"
 
 # Delete config
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler hyperdrive delete <HYPERDRIVE_ID>
 ```
 
@@ -629,6 +645,7 @@ wrangler containers list
 wrangler containers info <CONTAINER_ID>
 
 # Delete container
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler containers delete <CONTAINER_ID>
 ```
 
@@ -682,6 +699,7 @@ wrangler workflows trigger my-workflow
 wrangler workflows trigger my-workflow --params '{"key": "value"}'
 
 # Delete workflow
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler workflows delete my-workflow
 ```
 
@@ -695,6 +713,7 @@ wrangler workflows instances list my-workflow
 wrangler workflows instances describe my-workflow <INSTANCE_ID>
 
 # Terminate instance
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler workflows instances terminate my-workflow <INSTANCE_ID>
 ```
 
@@ -775,6 +794,7 @@ wrangler secrets-store secret list <STORE_ID>
 wrangler secrets-store secret get <STORE_ID> my-secret
 
 # Delete secret from store
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): confirm with the user before running this.
 wrangler secrets-store secret delete <STORE_ID> my-secret
 ```
 

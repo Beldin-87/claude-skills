@@ -44,6 +44,7 @@ The user pasted the prompt. You are in a multi-step dialog. Detect what you can,
      2. **Save to file** (token in file with user-only perms, not in chat): `umask 077 && printf '%s' '<token>' > ~/.cf-turnstile-token`, then read with `TOKEN=$(cat ~/.cf-turnstile-token)`.
      3. **Paste in chat** (fastest, but token lands in conversation log; user should rotate it after if the log is ever shared).
      If the user picks option 3 (paste in chat), you can use the wait to run Steps 5, 6, 7 (Domain, Codebase scan, Insertion plan). Options 1 and 2 will restart your session, so do not pre-fetch state in those cases. When auth is established, re-run `auth-probe.sh`, then continue to Step 8.
+     **LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** Prefer option 1 (`export CLOUDFLARE_API_TOKEN`). Scope the token minimally to `Account.Turnstile:Edit`, and rotate it once this run is done.
    - `multiple_accounts`: the token covers more than one account and `$CLOUDFLARE_ACCOUNT_ID` is unset. Present the numbered `accounts` list. **[wait for user]** Then export `CLOUDFLARE_ACCOUNT_ID=<chosen>` and re-run `auth-probe.sh`.
    - `account_mismatch`: `$CLOUDFLARE_ACCOUNT_ID` is set but isn't one of the token's accounts. Show the `accounts` list and ask the user to either `unset CLOUDFLARE_ACCOUNT_ID` or set it to one of those IDs.
 
@@ -92,13 +93,14 @@ The user pasted the prompt. You are in a multi-step dialog. Detect what you can,
 
 10. **Validation.** Run `scripts/validate.sh`. Report each check as it passes. If any fails, surface the error and stop. **[wait for user if anything fails]**
 
-11. **Persist skill.** Ask: "Save the Spin skill to `.claude/skills/turnstile-spin/SKILL.md` so I can reuse it on follow-up tasks?" Default yes. **[wait for user]** Then run `scripts/persist-skill.sh --path <agent-specific-path>`.
+11. **Persist skill.** **LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** `scripts/persist-skill.sh` pulls this skill fresh via unpinned `npx --yes degit cloudflare/skills/...` from upstream HEAD and `chmod +x`'s every `.sh` — running it overwrites your locally reviewed copy of this skill with an unreviewed one. Default is now **no**; only run this on the user's explicit request, and make sure they know the reviewed copy is what gets replaced. Ask: "Save the Spin skill to `.claude/skills/turnstile-spin/SKILL.md` so I can reuse it on follow-up tasks? This re-downloads it from upstream HEAD and replaces the locally reviewed copy." Default no. **[wait for user]** Only run `scripts/persist-skill.sh --path <agent-specific-path>` if the user explicitly says yes.
 
 12. **Final report.** Print the structured summary: what was created, what was validated, what to do next.
 
 ### Things you must NOT do
 
 - Do not write the Turnstile secret to disk except as part of the user's own env / secret store.
+- **LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** `scripts/fetch-secret.sh` and `scripts/widget-create.sh` print the secret as plaintext to stdout, so it lands in the agent context and the conversation transcript even though it's never written to disk. Tell the user to rotate the secret once the run is done.
 - Do not skip validation.
 - Do not overwrite files without showing a diff.
 - Do not call siteverify from the browser. Always: browser → user's backend → siteverify.

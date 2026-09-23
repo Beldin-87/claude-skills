@@ -18,6 +18,7 @@ Orientierung im Abschnitt „Herkunft" dokumentiert.
 skills\
 ├── README.md                 ← diese Datei
 ├── LICENSE-mattpocock        ← MIT-Lizenz der übernommenen Skills
+├── LICENSE-cloudflare        ← Apache-2.0-Lizenz für turnstile-spin (siehe „Herkunft der Skills")
 └── <skill-name>\             ← ein Ordner pro Skill, Ordnername = /aufrufname
     └── SKILL.md
 ```
@@ -106,6 +107,60 @@ Lokale Abweichungen von Matts Original:
 - `wait-what`: folgt `CONTEXT-MAP.md` zur richtigen `CONTEXT.md`.
 - `writing-for-agents`: `agents/openai.yaml` korrigiert (war unter Codex
   nicht modell-aufrufbar).
+
+### Cloudflare-Familie
+
+Commit `95b8644` („Neue eigene Skills sichern: Cloudflare-Familie u.a. …")
+brachte zwölf Skills mit Cloudflare-Bezug ins Repo. Die Herkunft ist
+uneinheitlich — festgestellt am 2026-09-11 im Zuge des Sicherheitsreviews vom
+2026-09-08. Zwei Gruppen, sichtbar getrennt:
+
+**Belegt aus `cloudflare/skills`:**
+
+- `turnstile-spin` stammt nachweislich aus dem offiziellen Repo
+  [`cloudflare/skills`](https://github.com/cloudflare/skills)
+  (Apache-2.0-Lizenz, siehe `LICENSE-cloudflare`). Überschrift,
+  Argumentationsstruktur und die „Framework references"-Tabelle (exakt
+  dieselben sechs Frameworks, dieselbe Reihenfolge) stimmen mit dem Upstream
+  überein; nur der Wortlaut weicht ab (Versionsdrift) — das Muster „gleiche
+  Datei, andere Version". Dient als Kalibrierung für die folgende Gruppe.
+
+**Namensgleich, aber nicht von dort:** `cloudflare`, `workers-best-practices`, `wrangler`
+
+Alle drei Namen existieren ebenfalls unter `skills/<name>` im selben
+Upstream-Repo (Apache-2.0-Lizenz). Der Inhalt weicht jedoch so fundamental ab,
+dass das Kalibrierungsmuster von `turnstile-spin` hier vollständig fehlt:
+
+- `cloudflare`: lokal ein 248-zeiliges technisches Nachschlagewerk
+  („# Cloudflare Platform Skill", Frontmatter mit `references:`-Feld,
+  Gliederung Retrieval Sources → Quick Decision Trees → Product Index).
+  Upstream ein rund 480-zeiliger Produktauswahl-Guide („# Discover and build
+  with Cloudflare", kein `references:`-Feld, Gliederung „Help the user find
+  the right product" → „What are you trying to build?"). Anderer Zweck, nicht
+  nur andere Version.
+- `workers-best-practices`: lokal verweist auf `references/rules.md` und
+  `references/review.md`. Upstream verweist auf
+  `references/configuration.md`, `references/runtime-patterns.md` und
+  `references/platform-apis.md` — schon die referenzierten Dateien haben
+  keine Entsprechung.
+- `wrangler`: lokal eine vollständige, eingebettete Kommando- und
+  Config-Referenz (922 Zeilen). Upstream eine dünne Verweisdatei, die auf
+  `wrangler --help` und die Live-Doku zeigt, statt Inhalte zu duplizieren.
+
+Weitere Umstände, die die Herkunft **nicht** aufklären, aber die Unsicherheit
+erhöhen: Keiner der drei Ordner enthält ein LICENSE, eine Attribution oder eine
+Autorenangabe; bei `cloudflare` tragen alle 320 Dateien denselben Zeitstempel.
+Beides unterscheidet die Möglichkeiten nicht — ein unattribuierter Massenimport
+sieht genauso aus wie eine Masseneigenerzeugung. Der einführende Commit
+`95b8644` spricht von „eigenen" Skills — das Wort ist **mehrdeutig** (kann
+„selbst verfasst" oder „gehört zu meinem Bestand" heißen) und zählt daher nur
+als Indiz, nicht als Beweis.
+
+**Schlussfolgerung:** Die tatsächliche Quelle dieser drei Skills ist nicht
+positiv belegt. Belegt ist nur, dass es **keine** Kopien der offiziellen
+Cloudflare-Skills gleichen Namens sind — trotz identischem Namen und Auftreten
+im selben Upstream-Repo. Jede der drei `SKILL.md` trägt dazu einen
+Kurzvermerk direkt nach dem Frontmatter.
 
 ## Synchronisieren
 

@@ -3,6 +3,8 @@ name: workers-best-practices
 description: Reviews and authors Cloudflare Workers code against production best practices. Load when writing new Workers, reviewing Worker code, configuring wrangler.jsonc, or checking for common Workers anti-patterns (streaming, floating promises, global state, secrets, bindings, observability). Biases towards retrieval from Cloudflare docs over pre-trained knowledge.
 ---
 
+**LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** This is not the official Cloudflare skill of the same name, despite sharing it, and its content has not been verified against a primary source. If it conflicts with the live docs, developers.cloudflare.com wins, not this file. See "Herkunft der Skills" in this mirror's `README.md` for the full finding.
+
 Your knowledge of Cloudflare Workers APIs, types, and configuration may be outdated. **Prefer retrieval over pre-training** for any Workers code task — writing or reviewing.
 
 ## Retrieval Sources

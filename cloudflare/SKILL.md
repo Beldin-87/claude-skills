@@ -9,6 +9,8 @@ references:
   - workers-ai
 ---
 
+**LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08):** This is not the official Cloudflare skill of the same name, despite sharing it, and its content has not been verified against a primary source. That is a stronger reason to follow the "prefer retrieval" and "trust the docs" rules below, not a substitute for them. See "Herkunft der Skills" in this mirror's `README.md` for the full finding.
+
 # Cloudflare Platform Skill
 
 Consolidated skill for building on the Cloudflare platform. Use decision trees below to find the right product, then load detailed references.
