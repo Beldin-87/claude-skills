@@ -27,6 +27,7 @@ ENV_FILE="${ENV_FILE:-.env}"
 WRITTEN_ENV=()    # KEYs written to ENV_FILE this run
 WRITTEN_SECRET=() # secret NAMEs set this run
 SKIPPED=()        # things we couldn't do (e.g. gh missing)
+_ENV_GITIGNORE_CHECKED=0 # set once _ensure_env_gitignored has run this session
 
 # _clear wipes the terminal so only the current step is on screen. No-op when
 # output isn't a terminal, so piped logs stay readable.
@@ -125,10 +126,39 @@ ask_secret() {
   printf -v "$key" '%s' "$input"
 }
 
+# LOKALE ÄNDERUNG (Sicherheitsreview 2026-09-08): this function and its call in
+# write_env were added locally; they are not in the upstream template.
+# _ensure_env_gitignored warns once, before the first value is written to
+# ENV_FILE, if that file isn't gitignored yet. Silent outside a git repo, and
+# silent once ENV_FILE is already ignored. Otherwise offers to append it to
+# .gitignore (default yes); declining just leaves the warning stated and lets
+# the wizard continue. Idempotent: creates .gitignore if missing, never
+# duplicates the entry, and never re-warns once ENV_FILE is ignored.
+_ensure_env_gitignored() {
+  (( _ENV_GITIGNORE_CHECKED )) && return 0
+  _ENV_GITIGNORE_CHECKED=1
+
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
+  git check-ignore -q "$ENV_FILE" && return 0
+
+  warn "$ENV_FILE is not gitignored, and secrets are about to be written into it."
+  local reply=""
+  printf '  %s? Add %s to .gitignore now?%s [Y/n] ' "$YELLOW" "$ENV_FILE" "$RESET"
+  read -r reply || true
+  if [[ ! "$reply" =~ ^[Nn] ]]; then
+    touch .gitignore
+    grep -qxF "$ENV_FILE" .gitignore || printf '%s\n' "$ENV_FILE" >> .gitignore
+    printf '  %s✓ added%s %s to .gitignore\n' "$GREEN" "$RESET" "$ENV_FILE"
+  else
+    note "leaving .gitignore alone; $ENV_FILE will stay untracked but unignored."
+  fi
+}
+
 # write_env KEY VALUE upserts KEY=VALUE into ENV_FILE (creates it; replaces
 # any existing line). Idempotent.
 write_env() {
   local key="$1" value="$2" tmp
+  _ensure_env_gitignored
   touch "$ENV_FILE"
   tmp=$(mktemp)
   grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
