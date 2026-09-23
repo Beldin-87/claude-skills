@@ -1,6 +1,6 @@
 ---
 name: second-brain
-description: "Pflege von Sebastians Obsidian Second Brain (Vault „Bastis Schatz"). Use when: Session-Erkenntnisse ins Vault einpflegen („ins Second Brain", „ins Vault", via /handoff), oder Vorwissen aus dem Vault abrufen. Kapselt Ingest und Query-first inkl. graphify-Update."
+description: 'Pflege von Sebastians Obsidian Second Brain (Vault „Bastis Schatz“). Use when: Session-Erkenntnisse ins Vault einpflegen („ins Second Brain“, „ins Vault“, via /handoff), oder Vorwissen aus dem Vault abrufen. Kapselt Ingest und Query-first über den Katalog.'
 argument-hint: "ingest | query <Frage> (ohne Argument: fragen, was gebraucht wird)"
 ---
 
@@ -11,46 +11,33 @@ Die **Betriebsregeln stehen in der Vault-eigenen `CLAUDE.md`** (Karpathy-Prinzip
 
 ## Grundwissen (gilt für Ingest und Query)
 
-- Struktur: `raw/` immutable Quellen (nur lesen) · `wiki/` kuratierte Seiten · `index.md` Katalog (immer zuerst lesen) · `log.md` append-only.
+- Struktur: `raw/` immutable Quellen (nur lesen) · `wiki/` kuratierte Seiten · `index.md` Katalog (per grep nach dem Projektpräfix befragen, nie ganz laden) · `log.md` append-only (Format per `tail -3`, Eintrag anhängen, nie ganz laden).
 - Konventionen: raw-Dateien enden auf `.source.md` (eindeutige Wikilink-Basenamen); pro Projekt Unterordner `raw/<projekt>/`, wiki-Prefix `<projekt>-`, Tag `#projekt/<name>`; Wiki-Seiten haben YAML-Frontmatter (title, tags, sources, created, updated), `[[links]]` und Fußnoten-Zitate auf die raw-Quelle.
 - **Sensibles bleibt draußen:** nie Rohdaten mit Geschäfts-/Preisinformationen (z. B. `price_list.json`-Inhalte) ins Vault — nur die *Erkenntnisse darüber*. Im Zweifel fragen.
-- graphify-**Outputs** (graph.json, GRAPH_REPORT.md, graph.html) liegen im **Elternordner** des Vaults (`C:\GitHub\Projekte\Bastis Obsidian Vault\graphify-out\`), weil dort gebaut wird (cwd = Elternordner). Der Extraktions-**Cache** dagegen liegt per Design unter `<Vault>\graphify-out\cache\` (`cache_dir(root)` verankert am Scan-Root) — das ist korrekt so, NICHT verschieben (kostet sonst alle Cache-Treffer). Obsidian indexiert ihn nicht: `graphify-out/` steht in den Excluded files (`.obsidian/app.json` → `userIgnoreFilters`); falls dieser Eintrag fehlt, ergänzen. `detect` überspringt `graphify-out` beim Scan ohnehin (`_SKIP_DIRS`).
 
 ## Operation 1 — Ingest (läuft im Handoff-Ritual)
 
-`/handoff` führt diese Mechanik am Sessionende selbst aus, sobald dauerhafte Erkenntnisse entstanden sind — das ist der **einzige Schreibpfad ins Vault**. Auch ein direkter Nutzer-Auftrag außerhalb eines Handoffs („pflege das ins Second Brain ein") folgt derselben Mechanik.
+`/handoff` stößt diese Mechanik am Sessionende an — als Hintergrund-`executor`, parallel zum Übergabedokument, mit den Zielpfaden aus dem Briefing —, sobald dauerhafte Erkenntnisse entstanden sind; das ist der **einzige Schreibpfad ins Vault**. Ein direkter Nutzer-Auftrag („pflege das ins Second Brain ein“) durchläuft dieselben Schritte 1–4, dann aber in der laufenden Session und mit selbst gewählten Zielpfaden.
 
-1. `index.md` lesen — gibt es schon eine passende Seite? Dann aktualisieren statt neu anlegen (`updated:` setzen).
+1. Zielpfade: Unabhängig vom Auslöser (Handoff oder Direktauftrag) wird `index.md` nur per grep nach dem Projektpräfix befragt (Beispiel: `grep -i "^wlh-" index.md`), um den Zielabschnitt zu finden. Nennt das Briefing raw- und Wiki-Pfad, gelten sie wörtlich. Ohne vorgegebene Pfade: bei passender Seite aktualisieren statt neu anlegen (`updated:` setzen).
 2. Quellmaterial als Snapshot nach `raw/<projekt>/<thema>.source.md` (immutable; bestehende raw-Dateien nie ändern).
 3. Destillierte Wiki-Seite(n) in `wiki/` bauen — lieber mehrere kleine als eine große; Frontmatter, `[[links]]` (mind. zum Projekt-Hub), Fußnoten auf die raw-Quelle.
-4. `index.md` (Eintrag im Projekt-Abschnitt) + `log.md` (neuer append-only Eintrag mit Datum und Operation) nachziehen.
-5. Graph-Update darf entfallen (siehe unten) — dann im log.md-Eintrag „Graph-Update: übernimmt Wochen-Task" vermerken. Im Handoff-Dokument nur auf die eingepflegten Seiten verweisen, ggf. plus „Nächste Session: mit `graphify query '…'` starten".
+4. `index.md`: Ankerzeile des Projektabschnitts per `grep -n` finden, nur diesen Bereich mit offset/limit lesen, Katalogeintrag per Edit-Tool anfügen. `log.md`: nie ganz laden — Eintragsformat aus `tail -3 log.md` übernehmen, neuen Eintrag anhängen (Append, z. B. `>>` oder Edit am Dateiende).
 
 ## Operation 2 — Query first (Session-Start / Vorwissen)
 
-Wenn eine Session altes Projektwissen braucht: **nicht** Dateien in den Kontext laden, sondern:
+Wenn eine Session altes Projektwissen braucht: **nicht** Dateien in den Kontext laden, sondern gezielt über den Katalog gehen:
 
-```
-# cwd: C:\GitHub\Projekte\Bastis Obsidian Vault  (Elternordner, dort liegt graphify-out/)
-graphify query "<Frage>"            # ggf. --budget 1500 zum Deckeln
-```
+1. `index.md` Katalog: per grep nach dem Projektpräfix befragen, nie ganz laden (Beispiel: `grep -i "^wlh-" index.md` für das Projekt `wlh`).
+2. Die eine passende Wiki-Seite aus dem Katalog-Eintrag öffnen.
+3. Aus dieser Seite antworten, mit Pfadangabe zitieren.
 
-Fallback ohne graphify-CLI: Interpreter aus `graphify-out\.graphify_python` nutzen (`& (Get-Content graphify-out\.graphify_python) -m graphify query "…"`). Antworten nur aus dem Graph-Output, `source_location` zitieren. Nur wenn der Graph die Frage nicht beantwortet: gezielt die eine passende Wiki-Seite lesen (via `index.md`), nie das ganze Vault.
+Nie das ganze Vault laden, nie `raw/` durchsuchen.
 
 ## Ausgemustert: Abgleich (22.08.2026)
 
 Der frühere Abgleich Memory ↔ Vault ist ausgemustert: Auto-Memory ist seit 12.08.2026 global aus, Projekt-Sessions erzeugen keine Memory-Notizen mehr. Der letzte Abgleich lief am 22.08.2026 (log.md-Eintrag im Vault). Die fünf alten Projekt-Memory-Ordner unter `~/.claude/projects/<projekt>/memory/` bleiben als inertes Archiv liegen, ohne weitere Rolle in diesem Skill.
 
-## Graph-Update (nach jedem Ingest)
+## Wartung
 
-Aus dem **Elternordner** heraus per graphify-Skill: `/graphify "C:\GitHub\Projekte\Bastis Obsidian Vault\Bastis Schatz" --update` (inkrementell, nur neue/geänderte Dateien; Extraktions-Cache macht das billig).
-
-Gelernte Stolpersteine (Windows):
-- `.obsidian\*.json` vor dem Build aus dem detect-Korpus strippen (sonst Rausch-Knoten aus Obsidian-Config).
-- Reine JSON-Merges mit nacktem Python (ohne graphify-Import) ausführen — der schwere Import (graspologic) hängt gelegentlich minutenlang; für Build/Cluster-Schritte großzügige Timeouts setzen.
-- PowerShell 5.1: `Out-File -Encoding utf8` schreibt BOM, das graphify nicht parst → JSON-Dateien immer von Python schreiben lassen; für Konsolen-Ausgabe `$env:PYTHONIOENCODING = "utf-8"`.
-- Ist `GEMINI_API_KEY`/`GOOGLE_API_KEY` gesetzt, macht Gemini die semantische Extraktion (spart Claude-Tokens) — einmal pro Lauf erwähnen, falls nicht gesetzt, dann ohne weitermachen.
-
-## Wöchentlicher Wartungs-Task (So 20:00, seit 2026-07-31)
-
-Ein geplanter Task fährt sonntags 20:00 das Graph-Update über alle seit dem letzten Lauf geänderten Vault-Dateien (inkl. der von Handoff-Ingests aufgeschobenen). Läuft eine manuelle Session, gilt weiterhin: Graph-Update direkt mitmachen schadet nie — der Wochen-Task erkennt über das Manifest, dass nichts zu tun ist.
+Der Wochen-Task `second-brain-wartung` ist seit 14.09.2026 deaktiviert (Vault-Graph abgeschaltet, Protokoll `entscheidung-graphify-2026-09-14.md` im Repo Claude_global_setup). Pflege des Vaults geschieht ausschließlich über Operation 1 beim Handoff.
