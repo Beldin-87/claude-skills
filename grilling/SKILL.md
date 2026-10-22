@@ -25,6 +25,8 @@ Number each question and give your recommended answer. Format:
 
 Use that block for every question, with the horizontal rule between them. Options go on their own lines as a lettered list, so the user can answer "Q3: b". Everything else in the round is plain prose.
 
+Word each question so "yes" accepts your recommended answer.
+
 The body states the decision, why it matters, and the options, in short paragraphs. The recommendation is your pick and its reason, in one or two sentences. Where a literal phrase is available, use it.
 
 ## The turn boundary

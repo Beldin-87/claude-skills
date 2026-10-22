@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. It fires when you are changing the model; reading `CONTEXT.md` for vocabulary is a one-line habit any skill can do on its own.
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. It fires when you are changing the model; reading `GLOSSARY.md` for vocabulary is a one-line habit any skill can do on its own.
 
 ## File structure
 
@@ -13,7 +13,7 @@ Most repos have a single context:
 
 ```
 /
-├── CONTEXT.md
+├── GLOSSARY.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
@@ -21,23 +21,23 @@ Most repos have a single context:
 └── src/
 ```
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
-├── CONTEXT-MAP.md
+├── GLOSSARY-MAP.md
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
-│   │   ├── CONTEXT.md
+│   │   ├── GLOSSARY.md
 │   │   └── docs/adr/                 ← context-specific decisions
 │   └── billing/
-│       ├── CONTEXT.md
+│       ├── GLOSSARY.md
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. Create `CONTEXT.md` at the first resolved term, and `docs/adr/` at the first ADR.
+Create files lazily: only when you have something to write. Create `GLOSSARY.md` at the first resolved term, and `docs/adr/` at the first ADR.
 
 ## During the session
 
@@ -45,7 +45,7 @@ Inside a grilling session, each move below produces a **frontier question**: a c
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
@@ -59,11 +59,11 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, look it up in the code before you say what it does, then surface any contradiction: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update CONTEXT.md inline
+### Update GLOSSARY.md inline
 
-The moment a term is resolved, write it: a targeted edit that adds or changes that one entry, while the rest of the file stays as it was. Then tell the user in one line which file you wrote and which term. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+The moment a term is resolved, write it: a targeted edit that adds or changes that one entry, while the rest of the file stays as it was. Then tell the user in one line which file you wrote and which term. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`CONTEXT.md` holds the project's vocabulary and that alone: one entry per term, saying what it means in this domain. An implementation decision that earns recording goes to an ADR; everything else stays in the conversation.
+`GLOSSARY.md` holds the project's vocabulary and that alone: one entry per term, saying what it means in this domain. An implementation decision that earns recording goes to an ADR; everything else stays in the conversation.
 
 ### Offer ADRs sparingly
 

@@ -60,6 +60,8 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
 - **Aktualisiert:** 2026-07-08, Commit `d574778` (Release 1.1.0).
 - **Aktualisiert:** 2026-08-06, Commit `2ffb184` (Release 1.2.0).
 - **Aktualisiert:** 2026-09-03, Commit `6654f6b` (Release 1.2.3).
+- **Aktualisiert:** 2026-10-22, Commit `5beb35b` (Release 1.3.1 plus Folgecommits),
+  per Drei-Wege-Merge (Basis `6654f6b`), damit lokale Abweichungen erhalten bleiben.
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
@@ -87,6 +89,23 @@ Lokale Abweichungen von Matts Original:
   am 2026-09-23 entfernt, damit Claude sie selbst vorschlagen und auslösen kann
   (CLAUDE.md verweist auf `/to-spec` und Handoff bei Themenwechsel). Bei
   künftigen Updates erhalten!
+
+### Neu in Release 1.3.x (Update 2026-10-22)
+
+- Neue Skills: `implement-spec` (ganze Spec parallel über Subagents auf einen
+  Integrations-Branch), `pr` (Form eines PR-Bodys, model-invoked), `retro`
+  (Rückblick auf eine Session, schlägt Änderungen an der Agent-Umgebung vor).
+  In `implement-spec` und `implement` ruft der Abschluss `matt-code-review` auf.
+- Entfernt: `resolving-merge-conflicts` (upstream ersatzlos gestrichen).
+- Umbenennung der Domain-Doku: `CONTEXT.md`/`CONTEXT-MAP.md` heißen in den
+  Skills jetzt `GLOSSARY.md`/`GLOSSARY-MAP.md`, `CONTEXT-FORMAT.md` wurde zu
+  `GLOSSARY-FORMAT.md`. Bestehende Projekt-`CONTEXT.md` per `git mv` umbenennen,
+  sonst finden die Skills sie nicht mehr.
+- `grilling`: neue Regel „Frage so formulieren, dass ‚ja' die Empfehlung
+  annimmt" in die lokale Fassung eingefügt.
+- `wizard/template.sh`: Upstream-Fixes (sicheres `.env`-Quoting, Mode 0600)
+  übernommen; der lokale `.gitignore`-Safeguard bleibt vor dem ersten Schreiben.
+- `grill-me` und `git-guardrails-claude-code` bleiben wie bisher ausgelassen.
 
 ### Neu in Release 1.2.3
 

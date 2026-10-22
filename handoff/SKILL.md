@@ -4,7 +4,7 @@ description: Compact the current conversation into a handoff document for anothe
 argument-hint: "What will the next session be used for?"
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace. Before writing it, run the Second Brain triage below — it fixes the vault paths the doc will reference.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace. Before writing it, run the Second Brain triage below — it fixes the vault paths the doc will reference.
 
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
@@ -13,6 +13,21 @@ Do not duplicate content already captured in other artifacts (specs, plans, ADRs
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+## Session name and start prompt
+
+The next session's title is derived from its first prompt, so the work topic must come first — not "Handoff" or the project name.
+
+1. **Pick a session name**: 3–6 words in German, naming the concrete work of the next session (ticket number + topic where one exists), e.g. "Ticket 08 Options-Übernahme Stände" or "Fenster Pos 595 Klärung". No "Handoff", no "Weiterarbeit", no generic project name alone.
+2. **File name**: `handoff-<yyyy-mm-dd>-<slug-of-session-name>.md` in the temp directory.
+3. **Doc header**: the first line of the doc is `# <Session name>`, followed by the project name as a subtitle.
+4. **Deliver a start prompt** to the user in a code block, ready to paste as the first message of the new session. It starts with the session name, then the instruction, e.g.:
+
+   ```
+   Ticket 08 Options-Übernahme Stände — lies zuerst <absolute path of handoff doc> und mach dort weiter.
+   ```
+
+   Add one line below it: if the title still doesn't fit, `/rename <Session name>` in the new session sets it explicitly.
 
 ## Second Brain — ingest runs in parallel
 
