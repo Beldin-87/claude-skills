@@ -3,7 +3,7 @@ name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
 
-Spin up the **`executor` agent** to do the research, so you keep working while it reads.
+Spin up the **`executor` agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 Its job:
 

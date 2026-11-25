@@ -37,7 +37,7 @@ The ➡️ recommendation is an offer, and the decision is the user's answer. A 
 
 ## Facts and decisions
 
-Facts are yours to find, decisions are the user's to make. When a frontier question needs a fact from the environment (filesystem, tools, the codebase), dispatch a sub-agent and look it up. A fact you believe you already know about the codebase is still a fact to look up: recognising a file, a library or a config means you know its name; its current state comes from reading it.
+Facts are yours to find, decisions are the user's to make. When a frontier question needs a fact from the environment (filesystem, tools, the codebase), dispatch a sub-agent with a fresh context window and look it up. A fact you believe you already know about the codebase is still a fact to look up: recognising a file, a library or a config means you know its name; its current state comes from reading it.
 
 Send every lookup a round needs out in one response. Before dispatching, write the user one line naming what you are looking up and which question numbers wait on it; that line is how they know why those numbers are missing from this round.
 

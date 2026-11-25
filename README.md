@@ -62,6 +62,13 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
 - **Aktualisiert:** 2026-09-03, Commit `6654f6b` (Release 1.2.3).
 - **Aktualisiert:** 2026-10-22, Commit `5beb35b` (Release 1.3.1 plus Folgecommits),
   per Drei-Wege-Merge (Basis `6654f6b`), damit lokale Abweichungen erhalten bleiben.
+- **Aktualisiert:** 2026-11-21, Commit `abeeaf9`, per Drei-Wege-Merge (Basis
+  `5beb35b`). Inhaltlich: Subagents starten mit frischem Kontextfenster statt
+  als Fork (`grilling`, `research`, `implement-spec`, `matt-code-review`,
+  `wayfinder` u.a.), Tracker-Vorlagen in `setup-matt-pocock-skills`
+  korrigiert. Konflikte in `grilling`, `research` und `implement-spec` von Hand
+  in die lokalen Fassungen übertragen. `software-factory` und `chief-of-staff`
+  liegen in `in-progress` und bleiben ausgelassen.
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
