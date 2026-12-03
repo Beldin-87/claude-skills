@@ -17,7 +17,7 @@ Die **Betriebsregeln stehen in der Vault-eigenen `CLAUDE.md`** (Karpathy-Prinzip
 
 ## Operation 1 — Ingest (läuft im Handoff-Ritual)
 
-`/handoff` stößt diese Mechanik am Sessionende an — als Hintergrund-`executor`, parallel zum Übergabedokument, mit den Zielpfaden aus dem Briefing —, sobald dauerhafte Erkenntnisse entstanden sind; das ist der **einzige Schreibpfad ins Vault**. Ein direkter Nutzer-Auftrag („pflege das ins Second Brain ein“) durchläuft dieselben Schritte 1–5, dann aber in der laufenden Session und mit selbst gewählten Zielpfaden.
+`/handoff` stößt diese Mechanik am Sessionende an — als Hintergrund-`executor`, parallel zum Übergabedokument, mit den Zielpfaden aus dem Briefing —, sobald dauerhafte Erkenntnisse entstanden sind; das ist der **Hauptschreibpfad ins Vault**. Ein direkter Nutzer-Auftrag („pflege das ins Second Brain ein“) durchläuft dieselben Schritte 1–5, dann aber in der laufenden Session und mit selbst gewählten Zielpfaden. Sessions ohne `/handoff` fängt die geplante Aufgabe `transkript-scanner` auf: Ihre Executors durchlaufen dieselben Schritte nach dem Briefing `C:\GitHub\Projekte\Claude_global_setup\transkript-scanner\executor-briefing.md`.
 
 1. Zielpfade: Unabhängig vom Auslöser (Handoff oder Direktauftrag) wird `index.md` nur per grep nach dem Projektpräfix befragt (Beispiel: `grep -i '^- \[\[wlh-' index.md`), um den Zielabschnitt zu finden. Nennt das Briefing raw- und Wiki-Pfad, gelten sie wörtlich. Ohne vorgegebene Pfade: bei passender Seite aktualisieren statt neu anlegen (`updated:` setzen).
 2. Quellmaterial als Snapshot nach `raw/<projekt>/<thema>.source.md` (immutable; bestehende raw-Dateien nie ändern).
