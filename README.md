@@ -19,6 +19,7 @@ skills\
 ├── README.md                 ← diese Datei
 ├── LICENSE-mattpocock        ← MIT-Lizenz der übernommenen Skills
 ├── LICENSE-cloudflare        ← Apache-2.0-Lizenz für turnstile-spin (siehe „Herkunft der Skills")
+├── LICENSE-creator-distill   ← MIT-Lizenz für creator-distill und creator
 └── <skill-name>\             ← ein Ordner pro Skill, Ordnername = /aufrufname
     └── SKILL.md
 ```
@@ -191,6 +192,54 @@ positiv belegt. Belegt ist nur, dass es **keine** Kopien der offiziellen
 Cloudflare-Skills gleichen Namens sind — trotz identischem Namen und Auftreten
 im selben Upstream-Repo. Jede der drei `SKILL.md` trägt dazu einen
 Kurzvermerk direkt nach dem Frontmatter.
+
+### `creator-distill` und `creator` (seit 2026-12-16)
+
+Beide Skills stammen aus
+[n4wmachine/creator-distill](https://github.com/n4wmachine/creator-distill)
+(MIT-Lizenz, siehe `LICENSE-creator-distill`). Übernommen sind
+`skills/creator-distill` und `skills/creator` unverändert vom Commit `88b0a1c`.
+
+- **Sicherheitsprüfung:** 2026-12-16 mit `skill-inspector`, Urteil CAUTION.
+  SkillSpector meldet für `creator-distill` 47/100, Gesamtstufe MEDIUM: ein HIGH
+  `AE1` (Verweis auf den eigenen Installationspfad, den der Scanner nicht
+  auflösen konnte), ein MEDIUM `LP3` (keine deklarierten Berechtigungen) und
+  drei MEDIUM `AST4` (`subprocess` ohne Shell). `creator` hat 0/100 ohne Funde.
+  Beide Berichte gelten als „partial“, weil der Scanner Pfadverweise in den
+  `SKILL.md` nicht auflösen konnte. Ein Verifier mit frischem Kontext hat den
+  Stand vor dem Commit gegengelesen. Der erste Commit des Repos stammt vom
+  2026-12-15, dem Tag vor der Prüfung.
+- **Leitplanken:**
+  - `--mode transcript` verwenden und `/watch` (`bradautomates/claude-video`)
+    nicht installieren, solange es nicht eigens geprüft ist. Der Modus allein
+    schließt `/watch` nicht aus: Der Ablauf ruft es auch für Videos ohne
+    Untertitel auf, und `--reextract` steht standardmäßig auf `visual`. Ohne
+    installiertes `/watch` scheitert nur dieser Schritt.
+  - Nur Kanäle destillieren, denen man vertraut. Untertitel und Titel gehen
+    ohne Inhaltsfilter an die Extraktions-Subagents, also schon während des
+    Laufs, und über sie in den Creator-Ordner. Im Transcript-Modus brauchen die
+    Subagents nur Lesen und Schreiben in diesem Ordner.
+  - Vor dem ersten `/creator <slug>` alle Dateien des Creator-Ordners auf
+    anweisungsartige Sätze durchsehen: `BRAIN.md`, `heuristics.md`,
+    `voice-and-lens.md`, `changelog.md` und `playbooks/`. `/creator` lädt sie in
+    den laufenden Chat.
+- **Bekannte Schwächen im Code** (unverändert übernommen):
+  - `scripts/cleanup.py` löscht `<creator-dir>/.cache`, ohne zu prüfen, dass der
+    übergebene Ordner unter `~/.agents/creators` liegt.
+  - `scripts/catalog.py` übergibt die URL ohne `--` an `yt-dlp`. Ein Wert der
+    Form `--url=-…` oder eine manipulierte `channel_url` in `sources/index.json`
+    wirkt als `yt-dlp`-Option. URLs deshalb von Hand übergeben, nicht aus
+    fremden Dateien übernehmen.
+  - `source_id` geht ungeprüft in Dateinamen ein; bei YouTube-IDs ist das
+    unkritisch.
+- **Voraussetzung:** `yt-dlp` auf dem PATH, dazu Python ab 3.10.
+- **Pfade:** Die `SKILL.md` nennt `~/.agents/skills/creator-distill` als
+  Standard für `SKILL_DIR`; hier gilt der Ordner unter `~/.claude/skills/`.
+  `/watch` sucht sie unter `~/.agents/skills/watch`. Die Ergebnisse liegen unter
+  `~/.agents/creators/<slug>/`, sofern die Umgebungsvariable `CREATORS_ROOT`
+  nichts anderes vorgibt.
+- **Updates:** den Diff gegen `88b0a1c` lesen, bevor eine neue Fassung
+  übernommen wird.
 
 ## Synchronisieren
 
