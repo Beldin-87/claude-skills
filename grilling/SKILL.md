@@ -39,9 +39,9 @@ The ➡️ recommendation is an offer, and the decision is the user's answer. A 
 
 Facts are yours to find, decisions are the user's to make. When a frontier question needs a fact from the environment (filesystem, tools, the codebase), dispatch a sub-agent with a fresh context window and look it up. A fact you believe you already know about the codebase is still a fact to look up: recognising a file, a library or a config means you know its name; its current state comes from reading it.
 
-Send every lookup a round needs out in one response. Before dispatching, write the user one line naming what you are looking up and which question numbers wait on it; that line is how they know why those numbers are missing from this round.
+Send every lookup a round needs out in one response. Before dispatching, write the user one line naming what you are looking up and which decisions wait on it; that line is how they know why the round is not there yet.
 
-A running exploration is an unsettled prerequisite, so the questions downstream of it wait for the sub-agent to report. Ask the rest of the frontier now.
+A running exploration is an unsettled prerequisite. Post the round once every sub-agent has reported, so it carries the whole frontier.
 
 A session reads the codebase and leaves it as it was; building begins on the user's go. (Domain docs written by `domain-modeling` belong to that skill.)
 
@@ -49,4 +49,4 @@ A session reads the codebase and leaves it as it was; building begins on the use
 
 Each round of answers reshapes the tree: settled decisions push the frontier outward and unblock the questions that depended on them. Recompute the frontier and post the next round. If the conversation is compacted along the way, the summary keeps every settled decision in the user's own words and the open frontier.
 
-The session is done when the frontier is empty: every branch of the design tree visited, every assumption spoken. Close with a ledger of the settled decisions, each in the user's own words, and end the turn. Their confirmation of that ledger is the shared understanding, and the go for whatever comes next.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, every assumption spoken. Close with a ledger of the settled decisions, each in the user's own words, and end the turn. Their confirmation of that ledger is the shared understanding, and the go for whatever comes next.

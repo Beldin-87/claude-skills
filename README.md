@@ -70,6 +70,14 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
   korrigiert. Konflikte in `grilling`, `research` und `implement-spec` von Hand
   in die lokalen Fassungen übertragen. `software-factory` und `chief-of-staff`
   liegen in `in-progress` und bleiben ausgelassen.
+- **Aktualisiert:** 2026-12-23, Commit `6634aff`, per Drei-Wege-Merge (Basis
+  `abeeaf9`), vorher mit `skill-inspector` geprüft. Inhaltlich:
+  `matt-code-review` prüft auch uncommittete Änderungen, `grilling` stellt keine Fragen mehr, solange
+  Subagents noch suchen. Entfernt, weil upstream gestrichen:
+  `setup-pre-commit` und `teach/GLOSSARY-FORMAT.md`. Konflikte in `grilling`,
+  `implement` und `implement-spec` von Hand aufgelöst. `ea` (früher
+  `chief-of-staff`) und `perfect-docs` liegen in `in-progress` und bleiben
+  ausgelassen.
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
@@ -83,7 +91,9 @@ Lokale Abweichungen von Matts Original:
   zu kollidieren.
 - `handoff/SKILL.md` hat einen zusätzlichen Abschnitt „Second Brain" (Ingest
   ins Obsidian-Vault vor dem Handoff-Dokument). Bei künftigen Updates
-  erhalten!
+  erhalten! Matts Zeile zu Datum und Uhrzeit („Start the document with …")
+  verweist hier auf die Stelle direkt unter dem Doc-Header, weil die erste
+  Zeile lokal der Session-Name ist.
 - `grilling/SKILL.md`, `domain-modeling/SKILL.md` und
   `grill-with-docs/SKILL.md` wurden am 2026-09-08 auf Anthropics
   Prompting-Leitfaden für Claude Fable 5.1 überarbeitet
@@ -94,9 +104,14 @@ Lokale Abweichungen von Matts Original:
   Turns und beendet ihn, denn jede Frage wartet auf die Entscheidung des
   Nutzers. Bei künftigen Updates erhalten!
 - `to-spec`, `to-tickets` und `handoff`: Zeile `disable-model-invocation: true`
-  am 2026-09-23 entfernt, damit Claude sie selbst vorschlagen und auslösen kann
-  (CLAUDE.md verweist auf `/to-spec` und Handoff bei Themenwechsel). Bei
-  künftigen Updates erhalten!
+  am 2026-09-23 entfernt. Selbst auslösen kann Claude davon nur `handoff`:
+  `to-spec` und `to-tickets` stehen in `~/.claude/settings.json` unter
+  `skillOverrides` auf `user-invocable-only`, weil sie in den Issue-Tracker
+  schreiben; Claude schlägt sie vor, der Nutzer startet sie. Bei künftigen
+  Updates erhalten!
+- `implement/SKILL.md`: Seit 2026-12-23 läuft `matt-code-review` vor dem Commit
+  (upstream: erst committen, dann Review), weil die globale CLAUDE.md die
+  Prüfung vor dem Commit verlangt. Bei künftigen Updates erhalten!
 - `to-spec/SKILL.md` und `to-tickets/SKILL.md` tragen seit 2026-12-05 Zusätze
   zum Pflichtenregister (`PFLICHTEN.md` im Projekt, Verweis `Pflicht: P-<nn>`).
   Es sind reine Einfügungen neben Matts Text:

@@ -6,12 +6,12 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "matt-code-review" to review the work.
+Once done, call the Skill tool with "matt-code-review" to review all changes made in this session, committed or not. The fixed point is the commit the session started from. Fix the issues it raises.
 
-Commit your work to the current branch.
+Then commit your work to the current branch.
