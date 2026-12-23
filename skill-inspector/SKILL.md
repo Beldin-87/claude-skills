@@ -34,7 +34,7 @@ Read this before running the scan or counting findings.
 
 ### Windows
 
-- `skillspector` ships as a Windows `.exe` and does not resolve POSIX paths. The `/tmp/skill-inspector-report.json` output path from step 2 lands nowhere on Windows, without any error — use the Windows command variant shown there instead, without dropping the POSIX one for other platforms.
+- `skillspector` ships as a Windows `.exe` and does not resolve POSIX paths. The `/tmp/skill-inspector-report.json` output path from step 2 lands nowhere on Windows, without any error — use the Windows command variant shown there instead, without dropping the POSIX one for other platforms. Since v2.14.0 `--output` fails on Windows altogether, so that variant redirects stdout; keep the report file outside the scan target. A full scan of a large skill (~800 files) takes over 8 minutes, so run it in the background.
 - The executable lives at `C:\Users\szieg\AppData\Roaming\Python\Python313\Scripts\skillspector.exe`. Bare `skillspector` only resolves via `PATH` in processes started after the PATH change on 2026-09-08; if it's not found, call it by its absolute path.
 - The report's JSON schema puts findings under `issues` (not `findings`), with the rule ID in `id` (`rule_id` is always `None`) — see step 3.
 - Three WARNING lines per run under `--no-llm` are expected; the static analysis is complete despite them.
@@ -67,8 +67,9 @@ Lesson for future sweeps: the score measures finding volume, not risk, and is sy
    ```
 
    ```powershell
-   # Windows: skillspector is a .exe and doesn't resolve POSIX paths — /tmp/... goes nowhere silently
-   skillspector scan "$TARGET" --no-llm --format json --output "$env:TEMP\skill-inspector-report.json"
+   # Windows: since v2.14.0 --output is refused here ("Safe file output is unsupported on this platform") — redirect stdout instead
+   # Windows PowerShell 5.1 writes UTF-16 with ">", so read the report with an encoding-aware reader, or run the Git Bash form: ... --format json > "$TEMP/skill-inspector-report.json"
+   skillspector scan "$TARGET" --no-llm --format json > "$env:TEMP\skill-inspector-report.json"
    ```
 
    See Environment Notes below for Windows specifics (binary location, expected warnings, rule mislabeling) before relying on this scan.
