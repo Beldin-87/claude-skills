@@ -17,6 +17,8 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
+**Obligations.** When the conversation names something the project must build because it is bound to a third party (law, contract, billing, a promise to customers), record it in the project's obligation register `PFLICHTEN.md` (create it if missing) and end each user story that fulfils it with `Pflicht: P-<nn>`, adding in parentheses the part the obligation covers when that is less than the whole story. Format and rules: `~/.claude/skills/anforderungs-angreifer/PFLICHTENREGISTER.md`. An obligation whose source the conversation leaves unnamed goes under Further Notes as an open question.
+
 <spec-template>
 
 ## Problem Statement

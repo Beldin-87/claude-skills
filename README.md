@@ -97,6 +97,26 @@ Lokale Abweichungen von Matts Original:
   am 2026-09-23 entfernt, damit Claude sie selbst vorschlagen und auslösen kann
   (CLAUDE.md verweist auf `/to-spec` und Handoff bei Themenwechsel). Bei
   künftigen Updates erhalten!
+- `to-spec/SKILL.md` und `to-tickets/SKILL.md` tragen seit 2026-12-05 Zusätze
+  zum Pflichtenregister (`PFLICHTEN.md` im Projekt, Verweis `Pflicht: P-<nn>`).
+  Es sind reine Einfügungen neben Matts Text:
+  - `to-spec`: Absatz „Obligations" zwischen Schritt 3 und `<spec-template>`.
+  - `to-tickets`, Schritt 1: Schlusssatz „If the project has an obligation
+    register (`PFLICHTEN.md`), read it too."
+  - `to-tickets`, Schritt 3: Absatz „Carry obligations" nach dem Absatz über
+    die Blocking Edges.
+  - `to-tickets`, Schritt 4: Absatz „Where `PFLICHTEN.md` applies" zwischen
+    der Liste je Ticket und „Ask the user".
+  - `to-tickets`, beide Ticket-Vorlagen: Zeile `**Pflicht:**` vor
+    `**Status:**`, Abschnitt `## Pflicht` nach `## Blocked by`.
+
+  Form und Regeln des Registers stehen im eigenen Skill
+  `anforderungs-angreifer` (`PFLICHTENREGISTER.md`), auf den die Zusätze
+  verweisen. Bei jedem Update gilt: Matts neue Fassung übernehmen und die
+  gelisteten Zusätze wieder einpflegen. Ändert Matt eine Stelle, an der ein
+  Zusatz sitzt, gilt sein Text, und der Zusatz wird an der genannten Stelle
+  neu eingesetzt. Kontrolle nach dem Update:
+  `grep -c PFLICHTEN to-spec/SKILL.md to-tickets/SKILL.md` ergibt 1 und 5.
 
 ### Neu in Release 1.3.x (Update 2026-10-22)
 

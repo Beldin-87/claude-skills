@@ -13,7 +13,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. If the project has an obligation register (`PFLICHTEN.md`), read it too.
 
 ### 2. Explore the codebase (optional)
 
@@ -36,6 +36,8 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+Carry **obligations** through the breakdown: a ticket whose slice fulfils an entry of `PFLICHTEN.md`, or a `Pflicht:` line of the source, carries that reference and an acceptance criterion that checks it, and every entry the source references is fulfilled by at least one ticket. An obligation no vertical slice fulfils (retention, audit logging) gets a ticket of its own. Format and rules: `~/.claude/skills/anforderungs-angreifer/PFLICHTENREGISTER.md`.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
 ### 4. Quiz the user
@@ -45,6 +47,8 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+
+Where `PFLICHTEN.md` applies, also show each ticket's **Pflicht** entries, name any entry the source references that no ticket fulfils, and say so if the register has entries but the source references none.
 
 Ask the user:
 
@@ -73,6 +77,8 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
+**Pflicht:** the `PFLICHTEN.md` entries this ticket fulfils (omit the line if none).
+
 **Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
@@ -98,6 +104,10 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 ## Blocked by
 
 - A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
+
+## Pflicht
+
+The `PFLICHTEN.md` entries this ticket fulfils. Omit this section if none.
 
 </issue-template>
 
