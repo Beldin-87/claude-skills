@@ -276,6 +276,39 @@ Beide Skills stammen aus
 - **Updates:** den Diff gegen `88b0a1c` lesen, bevor eine neue Fassung
   übernommen wird.
 
+## Eigene Skills
+
+### `splan` (seit 2026-12-12)
+
+Eigene Fassung von Lucas Meijers „LPlan“: Abstimmung vor der Umsetzung als
+nummerierte Vorschläge statt Fragen. Der Agent schreibt die Entscheidung hin,
+die er treffen würde; Begründung und Alternativen sind eingeklappt, und der
+Nutzer antwortet knapp (`ok`, `3B`, `3: Text`, `3?`, `umsetzen`).
+
+- **Abgrenzung zu `grilling`:** `grilling` stellt Fragen mit Optionen, und der
+  Nutzer entscheidet jede einzeln; das passt, wenn er selbst abwägen will.
+  `splan` legt Entscheidungen vor, und der Nutzer widerspricht nur, wo er
+  anders entscheidet; das passt, wenn er meist die Empfehlung nimmt. Einziger
+  Auslöser ist der Name „splan“, damit die beiden Descriptions nicht doppelt
+  feuern.
+- **Herkunft:** Idee und Mechanik aus Meijers Talk „Forget AGI. You're
+  Surrounded by Low-Hanging Fruit“ (AI Engineer, 2026-12-11,
+  https://www.youtube.com/watch?v=-ZQHi-OiED0, ab 11:58) und seinem Skill
+  `lplan` (https://github.com/lucasmeijer/AgentsInTheCloud unter
+  `.agents/skills/lplan`, MIT; textgleich in `lucasmeijer/lucas-skills`, dort
+  ohne Lizenz). Der Text hier ist neu geschrieben, kein Upstream-Abgleich.
+- **Abweichungen von LPlan:** Jede Runde zählt wieder ab 1. Die Leseregel ist
+  verallgemeinert (gelesen bis zur höchsten genannten Nummer), dazu kommen
+  `3: Text` und `3?`. Eingeklappt wird über das Widget-Tool der Desktop-App
+  nach der Vorlage `splan/runde.html`, mit Schaltflächen, die die Kurzantwort
+  ins Eingabefeld legen; ohne Widget steht nur die Liste der Aussagen da, und
+  `3?` holt den Hintergrund (LPlan schreibt dafür eine HTML-Datei).
+- **Aus der Probe vom 2026-12-12:** Eine Runde hat höchstens 10 Vorschläge und
+  keine Mindestzahl (LPlan: 4 bis 10), und die Aussage nennt die kleinste
+  Lösung; Erweiterungen stehen als Alternativen im Hintergrund. Grund: Im
+  Probelauf stand eine unverlangte Prüfung samt Test als eigener Vorschlag da,
+  und ein `ok` hätte sie mit angenommen.
+
 ## Synchronisieren
 
 Ganz normales Git: nach Änderungen committen und pushen, auf anderen Rechnern

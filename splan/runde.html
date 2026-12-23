@@ -1,0 +1,28 @@
+<h2 class="sr-only">Runde {Nummer der Runde}: {Anzahl} Vorschläge, Hintergrund je Vorschlag eingeklappt</h2>
+<style>
+.sp-v{padding:12px 0;border-top:0.5px solid var(--border)}
+.sp-v:first-of-type{border-top:0}
+.sp-a{display:flex;gap:12px;align-items:baseline;margin:0;font-size:15px;line-height:1.6}
+.sp-n{font-weight:500;min-width:18px;color:var(--text-secondary)}
+.sp-v details{margin:4px 0 0 30px}
+.sp-v summary{cursor:pointer;font-size:13px;color:var(--text-secondary)}
+.sp-v details p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.sp-alt{display:flex;gap:10px;align-items:baseline;margin:8px 0 0;font-size:14px;line-height:1.6}
+.sp-alt button{flex:none}
+.sp-f{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0;border-top:0.5px solid var(--border)}
+</style>
+<div style="padding:0.5rem 0">
+<div class="sp-v">
+<p class="sp-a"><span class="sp-n">1</span><span>{Aussage}</span></p>
+<details>
+<summary>{Titel des Hintergrunds}</summary>
+<p>{Begründung}</p>
+<div class="sp-alt"><button type="button" onclick="sendPrompt('1A')">1A ↗</button><span>{Alternative A: was sie bedeutet, was sie kostet}</span></div>
+<div class="sp-alt"><button type="button" onclick="sendPrompt('1B')">1B ↗</button><span>{Alternative B: was sie bedeutet, was sie kostet}</span></div>
+</details>
+</div>
+<div class="sp-f">
+<button type="button" onclick="sendPrompt('ok')">Alle annehmen ↗</button>
+<button type="button" onclick="sendPrompt('umsetzen')">Annehmen und umsetzen ↗</button>
+</div>
+</div>
