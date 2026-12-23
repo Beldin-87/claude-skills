@@ -1,0 +1,8 @@
+Quelle: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+Commit: 435d25c34b0667df8b62fd31f18866adf9fd948a
+Umfang: nur .claude/skills/ui-ux-pro-max, ohne scripts/tests
+Geprueft: 2026-12-20 (Skill Inspector, CAUTION fuer das Gesamtplugin; dieser Ordner ohne Netzwerk/Shell)
+Updates: vor jedem Update erneut pruefen.
+Geaendert: description im Frontmatter enger gefasst (2026-12-20), sonst unveraendert.
+Aktualisiert: 2026-12-21 auf 3e3f09b (automatisch, Gates und Funktionstest bestanden; Backup 04665d8_2026-12-21_133104)
+Aktualisiert: 2026-12-21 auf 435d25c (nach manueller Prüfung (--approve); Backup 3e3f09b_2026-12-21_185952)
