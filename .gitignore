@@ -2,3 +2,5 @@
 # maschinenlokal, kein Repo-Inhalt.
 .trash/
 synced/
+# Python-Zwischendateien der Skill-Skripte
+__pycache__/

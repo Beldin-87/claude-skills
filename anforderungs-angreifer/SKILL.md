@@ -26,6 +26,8 @@ Was in beiden Modi für den Angreifer gilt (Haltung, Pflicht, Tabelle, Einwand, 
 Du liest `ANGREIFER.md` und die Datei des Modus, bevor du den Angriff startest, weil du in Schritt 3 auf die Urteile antwortest.
 Ein gemischter Satz wird geteilt und läuft je Teil in seinem Modus.
 
+Verlangt der Nutzer, dass auch Neon, Gemini oder Antigravity angreift, liest du [`NEON.md`](NEON.md), bevor du den Angriff startest.
+
 ## Ablauf
 
 ### 1. Eingaben festhalten

@@ -309,6 +309,26 @@ Nutzer antwortet knapp (`ok`, `3B`, `3: Text`, `3?`, `umsetzen`).
   Probelauf stand eine unverlangte Prüfung samt Test als eigener Vorschlag da,
   und ein `ok` hätte sie mit angenommen.
 
+### `neon-review` (seit 2026-12-29)
+
+Zweites Code-Review durch Googles Gemini Neon über die Antigravity-CLI (`agy`),
+zusätzlich zum Claude-Verifier. `neon_review.py` legt eine Wegwerfkopie des
+Arbeitsstands ohne `.git` an, startet `agy` darin und gibt den Bericht aus.
+`neon_angriff.py` lässt Neon auf Zuruf fertige Anforderungen angreifen; den
+Lauf führt `anforderungs-angreifer` (dort `NEON.md`).
+
+- **Voraussetzung je Rechner:** Python ab 3.10, `winget install Google.AntigravityCLI`,
+  einmal `agy login`, dazu ein Google-Abo mit Neon (AI Pro oder Ultra).
+- **Warum Kopie, eigener Agent und Rechteregeln:** Ausprobiert mit agy 1.6.5:
+  Im Modus `auto` las Neon trotz `--sandbox` Dateien außerhalb des
+  Arbeitsordners und legte Dateien an. Websuche und Subagents liefen auch mit
+  einer Ablehnregel. Erst ein eigener Agent mit `tools: [read_file]` nimmt ihm
+  diese Werkzeuge; Lesen außerhalb der Kopie beendet den Lauf ohne Ergebnis.
+- **`SUCCESS` ohne Bericht:** agy meldet auch dann Erfolg, wenn ein verweigertes
+  Werkzeug den Lauf beendet hat; das Skript wertet eine leere Antwort und eine
+  fehlende Schlusszeile als Ausfall.
+- **Tests:** im Skill-Ordner `python -m unittest test_neon_review`, ohne Netz.
+
 ## Synchronisieren
 
 Ganz normales Git: nach Änderungen committen und pushen, auf anderen Rechnern
