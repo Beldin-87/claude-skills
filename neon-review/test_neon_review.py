@@ -317,9 +317,8 @@ class NeonReview(unittest.TestCase):
         self.schreibe("a.txt", "neu\n")
         self.schreibe(".Agents/hooks.json", "boese\n")
         self.schreibe(f".Agents/agents/{nr.AGENT}.md", "tools: [run_command]\n")
-        _, aus, _ = self.lauf("--effort", "xhigh")
+        _, aus, _ = self.lauf()
         argv = self.aufruf["argv"]
-        self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-xhigh")
         self.assertNotIn("--dangerously-skip-permissions", argv)
         self.assertEqual(argv[argv.index("--agent") + 1], nr.AGENT)
         agy_dateien = {k: v for k, v in self.aufruf["dateien"].items() if k.lower().startswith(".agents")}
@@ -331,6 +330,29 @@ class NeonReview(unittest.TestCase):
         self.assertEqual(self.aufruf["einstellungen"], {
             "agentMode": "", "allowNonWorkspaceAccess": False, "permissions": {"deny": [
                 "write_file(*)", "command(*)", "read_url(*)", "execute_url(*)", "download_url(*)", "mcp(*)"]}})
+
+    def test_modellwahl(self):
+        self.schreibe("a.txt", "neu\n")
+        neubau = ("--modus", "neubau")
+        for starte, args, modell, titel in (
+            (self.lauf, (), "gemini-helium-high", "# Gemini-Review\n"),
+            (self.lauf, ("--modell", "neon", "--effort", "xhigh"), "gemini-4-neon-xhigh", "# Gemini-Review\n"),
+            (self.lauf, ("--modell", "helium", "--effort", "low"), "gemini-helium-low", "# Gemini-Review\n"),
+            (self.angriff, neubau, "gemini-4-neon-high", "# Gemini-Angriff (neubau)\n"),
+            (self.angriff, (*neubau, "--modell", "helium"), "gemini-helium-high", "# Gemini-Angriff (neubau)\n"),
+        ):
+            with self.subTest(args=args, modell=modell):
+                code, aus, _ = starte(*args)
+                self.assertEqual(code, 0)
+                argv = self.aufruf["argv"]
+                self.assertEqual(argv[argv.index("--model") + 1], modell)
+                self.assertTrue(aus.startswith(titel), aus[:80])
+                self.assertIn(f"\n\n{modell}, ", aus)
+        for starte, args in ((self.lauf, ()), (self.angriff, neubau)):
+            with self.subTest(unbekannt=args), self.assertRaises(SystemExit) as abbruch:
+                starte(*args, "--modell", "carbon")
+            self.assertEqual(abbruch.exception.code, 2)
+            self.assertFalse((self.tmp / "aufruf.json").exists(), "agy wurde gestartet")
 
     def test_gleich_grosse_aenderung_in_der_sekunde_des_index(self):
         self.schreibe("a.txt", "neu\n")
@@ -392,7 +414,7 @@ class NeonReview(unittest.TestCase):
                 self.assertEqual((code, aus), (1, ""))
                 self.assertIn(grund, err)
         for agy, grund in ((mock.Mock(side_effect=nr.Fehler("agy nicht gefunden")), "agy nicht gefunden"),
-                           (mock.Mock(return_value=[str(self.tmp / "fehlt.exe")]), "Kein Neon-Bericht")):
+                           (mock.Mock(return_value=[str(self.tmp / "fehlt.exe")]), "Kein Gemini-Bericht")):
             code, _, err = self.lauf(agy=agy)
             self.assertEqual(code, 1)
             self.assertIn(grund, err)

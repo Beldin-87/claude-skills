@@ -311,14 +311,22 @@ Nutzer antwortet knapp (`ok`, `3B`, `3: Text`, `3?`, `umsetzen`).
 
 ### `neon-review` (seit 2026-12-29)
 
-Zweites Code-Review durch Googles Gemini Neon über die Antigravity-CLI (`agy`),
-zusätzlich zum Claude-Verifier. `neon_review.py` legt eine Wegwerfkopie des
+Zweites Code-Review durch Googles Gemini über die Antigravity-CLI (`agy`),
+zusätzlich zum Claude-Verifier: Helium als Standard, Neon für kritischen Code
+(`--modell neon --effort xhigh`). `neon_review.py` legt eine Wegwerfkopie des
 Arbeitsstands ohne `.git` an, startet `agy` darin und gibt den Bericht aus.
 `neon_angriff.py` lässt Neon auf Zuruf fertige Anforderungen angreifen; den
 Lauf führt `anforderungs-angreifer` (dort `NEON.md`).
 
+- **Warum Helium (Entscheidung vom 2026-12-30):** Im Vergleich an fünf erfundenen
+  Änderungen fanden beide Modelle in zwei Runden alle 19 eingebauten Fehler;
+  Helium kostet je Review schätzungsweise halb so viel Kontingent (über Tokens und
+  API-Preis; direkt messen ließ es sich nicht, weil nebenher andere Gemini-Läufe
+  liefen). Der Test war zu leicht, um bei schweren Fehlern einen Unterschied
+  zu zeigen, deshalb bleibt kritischer Code bei Neon. Der Angriff auf
+  Anforderungen läuft weiter mit Neon, weil der Vergleich ihn nicht abdeckt.
 - **Voraussetzung je Rechner:** Python ab 3.10, `winget install Google.AntigravityCLI`,
-  einmal `agy login`, dazu ein Google-Abo mit Neon (AI Pro oder Ultra).
+  einmal `agy login`, dazu ein Google-Abo mit Helium und Neon (AI Pro oder Ultra).
 - **Warum Kopie, eigener Agent und Rechteregeln:** Ausprobiert mit agy 1.6.5:
   Im Modus `auto` las Neon trotz `--sandbox` Dateien außerhalb des
   Arbeitsordners und legte Dateien an. Websuche und Subagents liefen auch mit

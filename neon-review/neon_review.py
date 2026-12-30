@@ -1,6 +1,6 @@
-"""Code-Review einer Git-Änderung durch Gemini Neon über die Antigravity-CLI (agy).
+"""Code-Review einer Git-Änderung durch Gemini Helium oder Neon über die Antigravity-CLI (agy).
 
-Neon bekommt eine Wegwerfkopie des Arbeitsstands ohne .git und darf dort nur lesen.
+Das Modell bekommt eine Wegwerfkopie des Arbeitsstands ohne .git und darf dort nur lesen.
 Das Repo selbst bleibt unverändert, auch Index und Objektdatenbank.
 """
 
@@ -15,7 +15,8 @@ import tempfile
 import time
 from pathlib import Path
 
-MODELL = "gemini-4-neon"
+# Namen der Modelle in agy; daran hängt noch der Effort, etwa gemini-helium-high.
+MODELLE = {"helium": "gemini-helium", "neon": "gemini-4-neon"}
 REVIEW_ORDNER = "_neon_review"
 SCHLUSS = "REVIEW ABGESCHLOSSEN"
 
@@ -29,7 +30,7 @@ GEHEIM = [
     "*.tfstate", "*.tfstate.*", "*.tfvars",
 ]
 
-# Projektregeln, an denen Neon die Änderung misst; dazu kommt .claude/rules/.
+# Projektregeln, an denen das Review die Änderung misst; dazu kommt .claude/rules/.
 REGELDATEIEN = ["CLAUDE.md", ".claude/CLAUDE.md", "AGENTS.md", "GEMINI.md", "CONTRIBUTING.md", "CODING_STANDARDS.md"]
 
 # Hooks, geteilter Index, FSMonitor und LFS-Filter würden trotz eigenem Index ins Repo schreiben.
@@ -119,7 +120,7 @@ Die letzte Zeile lautet `{schluss}`; daran erkennt das Skript einen vollständig
 
 
 class Fehler(Exception):
-    """Neon hat kein Review geliefert; der Text sagt, warum."""
+    """Es gibt keinen Bericht; der Text sagt, warum."""
 
 
 def git(root, *args, env=None, eingabe=None, optionen=()):
@@ -231,7 +232,7 @@ def agy_specs():
 
 
 def auslassungen(root, env):
-    """Dateien des Arbeitsstands, die Neon nicht zu sehen bekommt."""
+    """Dateien des Arbeitsstands, die das Modell nicht zu sehen bekommt."""
     fehlt = git_liste(root, "ls-files", "-z", "--", *geheim_specs(), env=env)
     # Modus 160000: Submodule und eingebettete Repos; Git führt nur ihren Commit, nicht den Inhalt.
     for eintrag in git_liste(root, "ls-files", "-s", "-z", env=env):
@@ -295,16 +296,17 @@ def finde_regeln(kopie, geaendert):
     return sorted(t.as_posix() for t in treffer)
 
 
-def frage_neon(auftrag, kopie, lauf, a):
-    """Lässt Neon den Auftrag in der Kopie ausführen; gibt (Bericht, Fußnote mit Modell und Hinweisen) zurück."""
+def frage_gemini(auftrag, kopie, lauf, a):
+    """Lässt das Modell den Auftrag in der Kopie ausführen; gibt (Bericht, Fußnote mit Modell und Hinweisen) zurück."""
     agy = finde_agy()
+    modell = f"{MODELLE[a.modell]}-{a.effort}"
     schreibe(kopie / REVIEW_ORDNER / "AUFTRAG.md", auftrag)
     schreibe(kopie / ".agents" / "agents" / f"{AGENT}.md", AGENT_DATEI)
     einstellungen = lauf / "einstellungen.json"
     einstellungen.write_text(json.dumps(EINSTELLUNGEN), encoding="utf-8")
     aus, err = lauf / "stdout.json", lauf / "stderr.txt"
     befehl = [
-        *agy, "-p", PROMPT, "--agent", AGENT, "--model", f"{MODELL}-{a.effort}", "--output-format", "json",
+        *agy, "-p", PROMPT, "--agent", AGENT, "--model", modell, "--output-format", "json",
         "--print-timeout", f"{a.timeout}m", "--settings", str(einstellungen), "--sandbox", "--no-server",
     ]
     start = time.monotonic()
@@ -335,7 +337,7 @@ def frage_neon(auftrag, kopie, lauf, a):
     bericht = rest.strip()
     if not bericht:
         raise Fehler(f"Bericht ohne Inhalt. {hinweise}")
-    fuss = f"{MODELL}-{a.effort}, {round(time.monotonic() - start)} s"
+    fuss = f"{modell}, {round(time.monotonic() - start)} s"
     if hinweise:
         fuss += f"\n\n## Hinweise von agy\n\n{hinweise}"
     # Links in die Kopie führen nach dem Lauf ins Leere; übrig bleibt der Pfad ab Repo-Wurzel.
@@ -362,20 +364,21 @@ def review(a, lauf):
                 "`paths:`, gilt sie nur für passende Dateien.\n\n") + "\n".join(f"- `{r}`" for r in regeln)
     else:
         text = "Das Projekt hat keine Regeldateien; dieser Prüfpunkt entfällt."
-    bericht, fuss = frage_neon(
+    bericht, fuss = frage_gemini(
         AUFTRAG.format(ordner=REVIEW_ORDNER, schluss=SCHLUSS, regeln=text, briefing=briefing), kopie, lauf, a)
     return "\n\n".join([
-        "# Neon-Review",
+        "# Gemini-Review",
         f"Geänderte Dateien: {len(geaendert)}\nProjektregeln: {', '.join(regeln) or 'keine gefunden'}\n"
         f"Nicht mitgeschickt: {', '.join(ausgelassen) or 'nichts'}",
         bericht, fuss])
 
 
-def fuehre_aus(parser, argv, arbeit):
+def fuehre_aus(parser, argv, arbeit, modell):
     """Gemeinsamer Rahmen: Optionen, Temp-Ordner, Meldung bei Ausfall."""
     for strom in (sys.stdout, sys.stderr):
         if hasattr(strom, "reconfigure"):
             strom.reconfigure(encoding="utf-8", errors="replace")
+    parser.add_argument("--modell", default=modell, choices=sorted(MODELLE), help="Standard: %(default)s")
     parser.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh"])
     parser.add_argument("--timeout", default=15, type=int, metavar="MINUTEN")
     a = parser.parse_args(argv)
@@ -385,7 +388,7 @@ def fuehre_aus(parser, argv, arbeit):
         try:
             print(arbeit(a, Path(lauf).resolve()))
         except (Fehler, OSError) as e:
-            print(f"Kein Neon-Bericht: {e}", file=sys.stderr)
+            print(f"Kein Gemini-Bericht: {e}", file=sys.stderr)
             return 1
     return 0
 
@@ -396,7 +399,7 @@ def main(argv=None):
     p.add_argument("--repo", default=".", type=Path)
     p.add_argument("--base", default="HEAD", help="Vergleichsstand; HEAD = nur Uncommittetes, main = ganzer Branch")
     p.add_argument("pfade", nargs="*", help="nur diese Pfade ab Repo-Wurzel, falls fremde Änderungen offen sind")
-    return fuehre_aus(p, argv, review)
+    return fuehre_aus(p, argv, review, "helium")
 
 
 if __name__ == "__main__":

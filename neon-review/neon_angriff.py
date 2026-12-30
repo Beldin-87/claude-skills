@@ -1,6 +1,6 @@
-"""Angriff auf fertige Anforderungen durch Gemini Neon, nach den Regeln des Skills anforderungs-angreifer.
+"""Angriff auf fertige Anforderungen durch Gemini Neon oder Helium, nach den Regeln des Skills anforderungs-angreifer.
 
-Im Modus neubau sieht Neon nur die genannten Dateien, im Modus aenderung zusätzlich das Repo als Bestand.
+Im Modus neubau sieht das Modell nur die genannten Dateien, im Modus aenderung zusätzlich das Repo als Bestand.
 """
 
 import argparse
@@ -69,13 +69,13 @@ def angriff(a, lauf):
     for datei in a.dateien:
         shutil.copyfile(datei, ablage / "anforderungen" / datei.name)
 
-    bericht, fuss = nr.frage_neon(
+    bericht, fuss = nr.frage_gemini(
         AUFTRAG.format(
             ordner=nr.REVIEW_ORDNER, modus=MODUS_DATEI[a.modus], schluss=nr.SCHLUSS, umfang=a.umfang, kopf=kopf,
             bestand=BESTAND[a.modus].format(ordner=nr.REVIEW_ORDNER),
             dateien="\n".join(f"- `{nr.REVIEW_ORDNER}/anforderungen/{n}`" for n in namen)),
         kopie, lauf, a)
-    teile = [f"# Neon-Angriff ({a.modus})", f"Umfang: {a.umfang}", bericht, fuss]
+    teile = [f"# Gemini-Angriff ({a.modus})", f"Umfang: {a.umfang}", bericht, fuss]
     if ausgelassen:
         teile.insert(2, f"Nicht mitgeschickt: {', '.join(ausgelassen)}")
     return "\n\n".join(teile)
@@ -88,7 +88,8 @@ def main(argv=None):
     p.add_argument("--umfang", required=True, help='etwa "A1 bis A12 (12 Anforderungen) in spec.md"')
     p.add_argument("--repo", default=".", type=Path, help="Bestand im Modus aenderung")
     p.add_argument("dateien", nargs="+", type=Path, help="Anforderungen, Titelliste, Glossar")
-    return nr.fuehre_aus(p, argv, angriff)
+    # Der Vergleich vom 2026-12-30 deckt nur Code-Reviews ab; Anforderungen greift weiter Neon an.
+    return nr.fuehre_aus(p, argv, angriff, "neon")
 
 
 if __name__ == "__main__":
