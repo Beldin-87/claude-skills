@@ -294,6 +294,21 @@ Stammt aus [blader/humanizer](https://github.com/blader/humanizer) (MIT-Lizenz).
 - **Humanizer-Stand:** Commit `d4b8127` (Version 3.1.0). Diese Zeile bei jedem
   Update anpassen, der Scan `skill-update-scan` nimmt sie als Basis.
 
+### `skill-inspector` (seit 2026-09-23)
+
+Stammt aus [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)
+(Apache-2.0, siehe `skill-inspector/LICENSE`), dort
+`skills/skill-inspector/SKILL.md`. Dasselbe Repo liefert das Prüfprogramm
+`skillspector`, das getrennt per `pip` installiert ist.
+
+- **Skill-Inspector-Stand:** Commit `64c62999`. Nachträglich am 2027-01-02 durch
+  Textvergleich bestimmt. Diese Zeile bei jedem Update anpassen, der Scan
+  `skill-update-scan` nimmt sie als Basis.
+- **Lokale Zusätze:** Abschnitt „Environment Notes" (Windows-Hinweise und
+  „Prior-review baseline"), Windows-Aufruf in Schritt 2, Hinweis auf `issues`
+  und `id` in Schritt 3. Bei künftigen Updates erhalten, soweit Upstream sie
+  nicht selbst abdeckt.
+
 ## Eigene Skills
 
 ### `splan` (seit 2026-12-12)
