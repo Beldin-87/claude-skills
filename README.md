@@ -289,10 +289,16 @@ Beide Skills stammen aus
 ### `humanizer` (seit 2026-07-13)
 
 Stammt aus [blader/humanizer](https://github.com/blader/humanizer) (MIT-Lizenz).
-Übernommen ist nur die `SKILL.md`, ohne lokale Änderungen.
+Übernommen ist nur die `SKILL.md`.
 
-- **Humanizer-Stand:** Commit `d4b8127` (Version 3.1.0). Diese Zeile bei jedem
-  Update anpassen, der Scan `skill-update-scan` nimmt sie als Basis.
+- **Humanizer-Stand:** Commit `4440bf2` (Version 5.0.2), übernommen am
+  2027-01-02. Diese Zeile bei jedem Update anpassen, der Scan
+  `skill-update-scan` nimmt sie als Basis.
+- **Lokale Abweichung:** Keine Fakten hinzufügen, die nicht aus Text, Quelle
+  oder vom Nutzer stammen. Upstream erlaubt seit 4.0.0 Fakten, die das Modell
+  für wahr hält. Geändert sind „How to edit" Schritt 2 und 4, das
+  „After"-Beispiel in §12 und je ein Satz in §14 und §17. Bei künftigen Updates
+  erhalten! Kontrolle: `grep -c "supplied source" humanizer/SKILL.md` ergibt 4.
 
 ### `skill-inspector` (seit 2026-09-23)
 
