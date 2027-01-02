@@ -186,57 +186,34 @@ Lokale Abweichungen von Matts Original:
 
 ### Cloudflare-Familie
 
-Commit `95b8644` („Neue eigene Skills sichern: Cloudflare-Familie u.a. …")
-brachte zwölf Skills mit Cloudflare-Bezug ins Repo. Die Herkunft ist
-uneinheitlich — festgestellt am 2026-09-11 im Zuge des Sicherheitsreviews vom
-2026-09-08. Zwei Gruppen, sichtbar getrennt:
+Alle elf Skills stammen aus [cloudflare/skills](https://github.com/cloudflare/skills)
+(Apache-2.0, siehe `LICENSE-cloudflare`), dort `skills/<name>`. Festgestellt am
+2027-01-02 durch Vergleich der ganzen Ordner mit der Upstream-Historie. Die
+frühere Aussage vom 2026-09-11, `cloudflare`, `workers-best-practices` und
+`wrangler` seien keine offiziellen Skills, war falsch: Verglichen wurde damals
+nur mit dem aktuellen Stand, der inzwischen völlig umgeschrieben ist. Die
+Kurzvermerke „not the official Cloudflare skill" in diesen drei `SKILL.md` sind
+deshalb überholt.
 
-**Belegt aus `cloudflare/skills`:**
+**Cloudflare-Stand** (Basis für den Scan `skill-update-scan`, bei jedem Update
+anpassen):
 
-- `turnstile-spin` stammt nachweislich aus dem offiziellen Repo
-  [`cloudflare/skills`](https://github.com/cloudflare/skills)
-  (Apache-2.0-Lizenz, siehe `LICENSE-cloudflare`). Überschrift,
-  Argumentationsstruktur und die „Framework references"-Tabelle (exakt
-  dieselben sechs Frameworks, dieselbe Reihenfolge) stimmen mit dem Upstream
-  überein; nur der Wortlaut weicht ab (Versionsdrift) — das Muster „gleiche
-  Datei, andere Version". Dient als Kalibrierung für die folgende Gruppe.
+| Skill | Basis-Commit | lokal abweichend |
+|---|---|---|
+| `agents-sdk` | `e96fbc7` | nein |
+| `cloudflare` | `0554300` | `SKILL.md`: Kurzvermerk |
+| `cloudflare-email-service` | `70c9cb7` | nein |
+| `cloudflare-one` | `e638d8c` | nein |
+| `cloudflare-one-migrations` | `e638d8c` | nein |
+| `durable-objects` | `d311303` | nein |
+| `sandbox-sdk` | `22a32f5` | nein; upstream ersetzt durch `sandbox-stable` und `sandbox-next` |
+| `turnstile-spin` | `21d8f0c` | `SKILL.md`: Sicherheitshinweise |
+| `web-perf` | `22a32f5` | nein |
+| `workers-best-practices` | `426c3b4` | `SKILL.md`: Kurzvermerk |
+| `wrangler` | `8c01b03` | `SKILL.md`: Kurzvermerk, keine eigenmächtige Installation, Rückfrage vor Löschen und Produktion |
 
-**Namensgleich, aber nicht von dort:** `cloudflare`, `workers-best-practices`, `wrangler`
-
-Alle drei Namen existieren ebenfalls unter `skills/<name>` im selben
-Upstream-Repo (Apache-2.0-Lizenz). Der Inhalt weicht jedoch so fundamental ab,
-dass das Kalibrierungsmuster von `turnstile-spin` hier vollständig fehlt:
-
-- `cloudflare`: lokal ein 248-zeiliges technisches Nachschlagewerk
-  („# Cloudflare Platform Skill", Frontmatter mit `references:`-Feld,
-  Gliederung Retrieval Sources → Quick Decision Trees → Product Index).
-  Upstream ein rund 480-zeiliger Produktauswahl-Guide („# Discover and build
-  with Cloudflare", kein `references:`-Feld, Gliederung „Help the user find
-  the right product" → „What are you trying to build?"). Anderer Zweck, nicht
-  nur andere Version.
-- `workers-best-practices`: lokal verweist auf `references/rules.md` und
-  `references/review.md`. Upstream verweist auf
-  `references/configuration.md`, `references/runtime-patterns.md` und
-  `references/platform-apis.md` — schon die referenzierten Dateien haben
-  keine Entsprechung.
-- `wrangler`: lokal eine vollständige, eingebettete Kommando- und
-  Config-Referenz (922 Zeilen). Upstream eine dünne Verweisdatei, die auf
-  `wrangler --help` und die Live-Doku zeigt, statt Inhalte zu duplizieren.
-
-Weitere Umstände, die die Herkunft **nicht** aufklären, aber die Unsicherheit
-erhöhen: Keiner der drei Ordner enthält ein LICENSE, eine Attribution oder eine
-Autorenangabe; bei `cloudflare` tragen alle 320 Dateien denselben Zeitstempel.
-Beides unterscheidet die Möglichkeiten nicht — ein unattribuierter Massenimport
-sieht genauso aus wie eine Masseneigenerzeugung. Der einführende Commit
-`95b8644` spricht von „eigenen" Skills — das Wort ist **mehrdeutig** (kann
-„selbst verfasst" oder „gehört zu meinem Bestand" heißen) und zählt daher nur
-als Indiz, nicht als Beweis.
-
-**Schlussfolgerung:** Die tatsächliche Quelle dieser drei Skills ist nicht
-positiv belegt. Belegt ist nur, dass es **keine** Kopien der offiziellen
-Cloudflare-Skills gleichen Namens sind — trotz identischem Namen und Auftreten
-im selben Upstream-Repo. Jede der drei `SKILL.md` trägt dazu einen
-Kurzvermerk direkt nach dem Frontmatter.
+Die lokalen Sicherheitszusätze sind mit „LOKALE ÄNDERUNG (Sicherheitsreview
+2026-09-08)" markiert. Bei künftigen Updates erhalten!
 
 ### `creator-distill` und `creator` (seit 2026-12-16)
 
