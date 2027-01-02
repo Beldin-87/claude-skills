@@ -286,6 +286,14 @@ Beide Skills stammen aus
 - **Updates:** den Diff gegen `88b0a1c` lesen, bevor eine neue Fassung
   übernommen wird.
 
+### `humanizer` (seit 2026-07-13)
+
+Stammt aus [blader/humanizer](https://github.com/blader/humanizer) (MIT-Lizenz).
+Übernommen ist nur die `SKILL.md`, ohne lokale Änderungen.
+
+- **Humanizer-Stand:** Commit `d4b8127` (Version 3.1.0). Diese Zeile bei jedem
+  Update anpassen, der Scan `skill-update-scan` nimmt sie als Basis.
+
 ## Eigene Skills
 
 ### `splan` (seit 2026-12-12)
