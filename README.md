@@ -83,6 +83,11 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
   Verhaltensänderung auf, `domain-modeling` qualifiziert mehrdeutige
   Allgemeinbegriffe, `improve-codebase-architecture` lädt Mermaid ohne
   `securityLevel: "loose"`.
+- **Aktualisiert:** 2027-01-02, Commit `03e803c`, per Drei-Wege-Merge (Basis
+  `558baad`), ohne Konflikte. Inhaltlich: `implement` beansprucht ein
+  abgerufenes Ticket im Tracker, `setup-matt-pocock-skills` schreibt den Block
+  „Agent skills" als kurze Verweise. Entfernt, weil upstream gestrichen:
+  `codebase-design/DESIGN-IT-TWICE.md`.
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
