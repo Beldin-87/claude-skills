@@ -78,6 +78,11 @@ Die meisten Skills stammen aus [mattpocock/skills](https://github.com/mattpocock
   `implement` und `implement-spec` von Hand aufgelöst. `ea` (früher
   `chief-of-staff`) und `perfect-docs` liegen in `in-progress` und bleiben
   ausgelassen.
+- **Aktualisiert:** 2027-01-02, Commit `558baad`, per Drei-Wege-Merge (Basis
+  `6634aff`), ohne Konflikte. Inhaltlich: `implement` ruft `tdd` vor jeder
+  Verhaltensänderung auf, `domain-modeling` qualifiziert mehrdeutige
+  Allgemeinbegriffe, `improve-codebase-architecture` lädt Mermaid ohne
+  `securityLevel: "loose"`.
 
 Übernommen wurden Matts Kategorien `engineering`, `productivity` und `misc`
 **komplett**, aber flach ins Root abgelegt (siehe „Struktur"). Ausgelassen:
