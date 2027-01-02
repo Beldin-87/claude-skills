@@ -22,6 +22,7 @@ Do not rely on the numeric score alone. A low score can miss semantic risk, and 
 - Run SkillSpector first when the `skillspector` CLI is available.
 - If `skillspector` is missing, say so clearly and continue with manual source review.
 - Do not install tools, dependencies, or runtimes silently.
+- Keep `--no-llm` unless the user asks for LLM analysis. Do not choose or change `SKILLSPECTOR_PROVIDER` on your own. The `claude_cli`, `codex_cli`, `gemini_cli`, and `opencode_cli` providers start a separate agent session for every LLM call, billed to the user's own plan, so ask before using them and do not run several such scans in parallel.
 - Do not execute scripts from the target skill.
 - Use read-only inspection commands such as `find`, `rg`, `sed`, `jq`, `file`, and `git diff`.
 - Read source around every high-signal finding instead of trusting the scanner summary alone.
@@ -34,10 +35,10 @@ Read this before running the scan or counting findings.
 
 ### Windows
 
-- `skillspector` ships as a Windows `.exe` and does not resolve POSIX paths. The `/tmp/skill-inspector-report.json` output path from step 2 lands nowhere on Windows, without any error — use the Windows command variant shown there instead, without dropping the POSIX one for other platforms. Since v2.14.0 `--output` fails on Windows altogether, so that variant redirects stdout; keep the report file outside the scan target. A full scan of a large skill (~800 files) takes over 8 minutes, so run it in the background.
+- `skillspector` ships as a Windows `.exe` and does not resolve POSIX paths; use the PowerShell variant in step 2. A full scan of a large skill (~800 files) takes over 8 minutes, so run it in the background.
 - The executable lives at `C:\Users\szieg\AppData\Roaming\Python\Python313\Scripts\skillspector.exe`. Bare `skillspector` only resolves via `PATH` in processes started after the PATH change on 2026-09-08; if it's not found, call it by its absolute path.
 - The report's JSON schema puts findings under `issues` (not `findings`), with the rule ID in `id` (`rule_id` is always `None`) — see step 3.
-- Three WARNING lines per run under `--no-llm` are expected; the static analysis is complete despite them.
+- Three WARNING lines per run under `--no-llm` are expected and do not by themselves mean incomplete coverage; judge completeness by the report fields named in step 2.
 - Rule mislabeling to watch for: `EA1` ("Unrestricted Tool Access") and `EA2` ("Autonomous Decision Making") never address data exfiltration despite what the names suggest. `RP1` ("MCP Rug Pull") fires on any unpinned `npx`, MCP or not.
 
 ### Prior-review baseline
@@ -57,24 +58,80 @@ Lesson for future sweeps: the score measures finding volume, not risk, and is sy
 
 1. Resolve the target.
 
-   Accept a local skill directory, downloaded archive, or repository URL. If the user provides a URL, clone or download it into a temporary directory before review. Do not run installer scripts from the target.
+   Accept a local skill directory, downloaded archive, or repository URL. Review the exact artefact that will be installed, not the default branch of the whole repository: a verdict is only valid for the artefact it examined.
+
+   Name the install channel (git tag or commit, publish branch, package registry tarball, or release binary) and fetch from that channel at the exact version the install pins. For a git tag, clone the repository and check out the fully qualified tag ref, for example `git clone <url> <dir> && git -C <dir> fetch origin refs/tags/<tag> && git -C <dir> checkout --detach refs/tags/<tag>`, then verify the checked-out commit matches that ref (`git -C <dir> rev-parse HEAD` equals `git -C <dir> rev-parse refs/tags/<tag>^{commit}`) before scanning. For a git commit, check out the full commit SHA the install pins and verify `HEAD` matches it the same way. Or use `npm pack <pkg>@<version>` for a registry tarball. Never use a default-branch clone, and never use the ambiguous `git clone --branch <tag>`, which prefers a same-named branch (`refs/heads/<tag>`) over the tag when both exist. If the user gives only a repository URL with no pinned version, ask which tag, commit, or release will be installed before reviewing. Record the resolved version or commit in the report's Source line, and make every line reference in the report point at that artefact.
+
+   When the target writes skill or instruction files at run time, locate the generator and review the rendered text, above all its trigger `description`: a file-based scan never sees text that only exists after the first run. Do not run the generator to obtain that text. When the rendered text depends on runtime inputs (configuration chosen on first run, environment values, or user selections), reconstruct it statically from the generator source by listing every input it branches on and reviewing each resulting variant, or ask for a rendered artifact produced outside this review and review that instead. If neither path yields the final text, record the missing coverage in the report and cap the verdict at `CAUTION`: the verdict does not cover the generated instruction text.
+
+   When installed hooks or scripts execute code outside the installed path (a globally installed CLI, a self-updater), list that code and either review it or state plainly that the verdict does not cover it.
+
+   Do not run installer scripts from the target.
 
 2. Run the static scan.
 
+   Use a new report path outside the scan target for each invocation.
+   If the temporary directory is inside the target, choose a different
+   location outside it before running the example.
+
+   On Windows, read Environment Notes above first (binary location, expected warnings, rule mislabeling).
+
+   On POSIX systems:
+
    ```bash
-   # macOS/Linux
-   skillspector scan "$TARGET" --no-llm --format json --output /tmp/skill-inspector-report.json
+   report_dir=$(mktemp -d) || exit 2
+   report_path="$report_dir/report.json"
+   scan_exit=0
+   skillspector scan "$TARGET" --no-llm --format json --output "$report_path" || scan_exit=$?
+   printf 'Scan exit %s, report path %s\n' "$scan_exit" "$report_path"
+   if [ -s "$report_path" ]; then cat "$report_path"; fi
+   exit "$scan_exit"
    ```
+
+   On Windows, safe file output is unsupported, so `--output` always fails
+   (exit code 2) and no report is written. Omit `--output` and redirect
+   stdout to a file outside the scan target instead. Use
+   `[IO.File]::WriteAllText(...)`, not `>` or `Set-Content -Encoding utf8`:
+   plain `>` writes UTF-16 JSON on PowerShell 5.1, which JSON parsers
+   reject, and `Set-Content -Encoding utf8` writes a UTF-8 BOM on
+   PowerShell 5.1, which Python and Node JSON parsers also reject. The
+   `[IO.File]::WriteAllText(...)` form is BOM-free on both PowerShell 5.1
+   and 7+ (`-Encoding utf8NoBOM` is an alternative, but only on
+   PowerShell 6+):
 
    ```powershell
-   # Windows: since v2.14.0 --output is refused here ("Safe file output is unsupported on this platform") — redirect stdout instead
-   # Windows PowerShell 5.1 writes UTF-16 with ">", so read the report with an encoding-aware reader, or run the Git Bash form: ... --format json > "$TEMP/skill-inspector-report.json"
-   skillspector scan "$TARGET" --no-llm --format json > "$env:TEMP\skill-inspector-report.json"
+   $reportPath = Join-Path $env:TEMP ("skill-inspector-{0}.json" -f [guid]::NewGuid())
+   $report = skillspector scan "$TARGET" --no-llm --format json
+   $exitCode = $LASTEXITCODE
+   try {
+       if ($report) {
+           [IO.File]::WriteAllText($reportPath, ($report -join "`n"))
+           Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 -ErrorAction Stop
+       }
+   } catch {
+       exit 2
+   }
+   exit $exitCode
    ```
 
-   See Environment Notes below for Windows specifics (binary location, expected warnings, rule mislabeling) before relying on this scan.
+   Capture `$LASTEXITCODE` immediately after the scan and exit with it.
+   A successful file write can otherwise mask the scanner's status.
+   If the write fails, exit 2. Joining the stdout lines restores line breaks.
+   The two-argument `[IO.File]::WriteAllText(path, text)` overload writes
+   UTF-8 without a BOM. Inspect only the report at `$report_path` (POSIX)
+   or `$reportPath` (PowerShell) from this invocation.
 
-   If the command exits non-zero, inspect any partial report and continue manually. Record that the static line was incomplete.
+   Read the scan exit status alongside the JSON report. Exit 1 can accompany
+   a complete scan with findings that exceed the risk threshold. For exit 0
+   or 1, describe static coverage as complete only when both
+   `execution_successful` and `analysis_completeness.is_complete` are `true`.
+   If either field is false, record the incomplete coverage and any
+   limitations listed in the report. If the report is unavailable or
+   unreadable, record that coverage could not be verified. For exit 2,
+   record the scan or report-write failure and inspect any report or
+   diagnostics from this invocation. Continue with manual source review.
+
+   When only a subset of the resolved artefact will be installed, scan that subset as its own target (`$TARGET` is the subset directory) and grep its bodies for directives to run project-local files (`./*.sh`, "NEVER SKIP", "always run"): a whole-repo pass can miss an instruction that only the installed subset carries.
 
 3. Read the SkillSpector report.
 
@@ -119,8 +176,8 @@ Lesson for future sweeps: the score measures finding volume, not risk, and is sy
 
    Use this rubric:
 
-   - `APPROVE`: no HIGH or CRITICAL findings, no unexplained sensitive behavior, and the source matches the stated purpose.
-   - `CAUTION`: sensitive behavior exists, but it is documented, necessary, bounded, and controllable by the user.
+   - `APPROVE`: no HIGH or CRITICAL findings, no unexplained sensitive behavior, the source matches the stated purpose, and any runtime-generated instruction text was either reconstructed statically or reviewed as a supplied rendered artifact.
+   - `CAUTION`: sensitive behavior exists, but it is documented, necessary, bounded, and controllable by the user. Use `CAUTION` as well when runtime-generated instruction text could not be obtained within the operating rules, and name the uncovered text in the report.
    - `REJECT`: malicious or deceptive behavior, unexplained HIGH or CRITICAL findings, hidden prompt injection, credential theft, unknown exfiltration, obfuscated execution, persistence, or a clear mismatch between description and behavior.
 
 ## Score Interpretation
@@ -161,7 +218,7 @@ Recommended report shape:
 ```text
 ## 🛡️ Skill Inspector: `{skill-name}`
 
-**Source:** {path-or-url}
+**Source:** {path-or-url} · {resolved version or commit}
 **Verdict:** {APPROVE | CAUTION | REJECT} {short meaning}
 **Risk:** {score}/100 · {severity} · {SkillSpector recommendation}
 **Install posture:** {one sentence about suitable and unsuitable use}
